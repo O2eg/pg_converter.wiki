@@ -8,3 +8,11 @@ Directories descriptions:
 * **psc** - auxiliary modules for working with logs and database
 * **tests** - contains unit tests
 * **log** - deployment logs. A separate file will be created for each package and database.
+
+
+<p align="center">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/files_layout.png">
+</p>
+
+The configuration file `db_converter.conf` can contain connection strings for all servers. This allows to centrally manage migrations from a single host.
+There is also a separate configuration file for tests `db_converter_test.conf`.
