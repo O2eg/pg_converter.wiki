@@ -16,3 +16,10 @@ Directories descriptions:
 
 The configuration file `db_converter.conf` can contain connection strings for all servers. This allows to centrally manage migrations from a single host.
 There is also a separate configuration file for tests `db_converter_test.conf`.
+
+
+`db_converter.conf` consists of the following sections:
+
+* `[databases]` - list of databases with connection strings. Databases names (aliases) must be unique
+* `[main]` - section contains the main parameters of the db_converter
+* * `application_name` is the name of the application connected to database. This value is automatically postfixed with the name of the runned packet.
