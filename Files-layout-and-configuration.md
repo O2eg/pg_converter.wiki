@@ -9,10 +9,11 @@ Directories descriptions:
 * **tests** - contains unit tests
 * **log** - deployment logs. A separate file will be created for each package and database.
 
-
+&nbsp;
 <p align="center">
   <img src="https://github.com/masterlee998/db_converter/blob/master/doc/files_layout.png">
 </p>
+&nbsp;
 
 The configuration file `db_converter.conf` can contain connection strings for all servers. This allows to centrally manage migrations from a single host.
 There is also a separate configuration file for tests `db_converter_test.conf`.
@@ -34,3 +35,21 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 * * `file_maxbytes` - is a maximum size of the log file in megabytes, upon reaching which the current one is renamed and a new one is created, in which messages continue to be written
 * * `file_backupcount` - is a maximum number of `.log` files, upon reaching which the rotation is performed
 * `[matterhook]` - settings for interaction with the mattermost messenger
+* * `url` - hostname or IP with port of the messenger server, for example `https://mattermost.company.org:1443`
+* * `chat_keys` - list of chats and keys separated by comma, for example `dbc-alert/xaqxcj3axjb,dbc-dba/8ajz1z6y8`
+* `[postgresql]` - session variables. This section is optional. May contain the following parameters:
+
+&nbsp;
+| Parameter            | Default value |
+|:--------------------:|:-------------:|
+| deadlock_timeout     | 100ms         |
+| statement_timeout    | 1h            |
+| vacuum_cost_limit    | 3000          |
+| work_mem             | 200MB         |
+| maintenance_work_mem | 1GB           |
+| timezone             | UTC           |
+
+&nbsp;
+&nbsp;
+
+For boolean parameters (such as `execute_sql`, `log_sql`) values can be specified from the list: `0`, `1`, `false`, `true`, `False`, `True`.
