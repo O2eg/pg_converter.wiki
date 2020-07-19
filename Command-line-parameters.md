@@ -42,7 +42,7 @@ Extended options:
 * `--template` - copy `*.sql` files from `packets/templates/template` to `packets/packet-name`
 * `--version` - show version of `db_converter`
 
-The types of errors, which is affected by parameters `--skip-*-errors`:
+The types of [errors](https://www.postgresql.org/docs/12/errcodes-appendix.html), which is affected by parameters `--skip-*-errors`:
 
 | Exception name      | Code  | Description                      |
 |---------------------|-------|----------------------------------|
