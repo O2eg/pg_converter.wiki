@@ -1,3 +1,5 @@
+## Directories
+
 Directories descriptions:
 
 * **actiontracker** - packet (package) deployment tracking module (create and manage of `dbc_packets`, `dbc_steps`, `dbc_actions` and `dbc_locks` tables)
@@ -18,6 +20,7 @@ Directories descriptions:
 The configuration file `db_converter.conf` can contain connection strings for all servers. This allows to centrally manage migrations from a single host.
 There is also a separate configuration file for tests `db_converter_test.conf`.
 
+## Config parameters
 
 `db_converter.conf` consists of the following sections:
 
@@ -53,3 +56,20 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 &nbsp;
 
 For boolean parameters (such as `execute_sql`, `log_sql`) values can be specified from the list: `0`, `1`, `false`, `true`, `False`, `True`.
+
+## Packets naming convention
+
+For a more convenient perception of the purpose of the packets (its name in the `.log` files and in `application_name`), it is recommended to adhere to the following naming format:
+
+&nbsp;
+| Format                                                     | Description                   |
+|:----------------------------------------------------------:|:-----------------------------:|
+| <b>dba_</b>task_name                                       | Administration utilities      |
+| <b>test_</b>some_test                                      | Test packages                 |
+| <b>alert_</b>notification_name                             | Notifications                 |
+| <b>maint_</b>task_name                                     | Periodic database maintenance |
+| <b>YEARMONTH[DAY optional]_</b>TASK_NUMBER_short_descr     | Typical migration             |
+
+&nbsp;&nbsp;
+
+All packets with `dba_`, `alert_` and `test_` prefixes are automatically used in unit tests.
