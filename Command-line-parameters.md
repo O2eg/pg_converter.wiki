@@ -1,10 +1,12 @@
-About usage modes read [here](https://github.com/masterlee998/db_converter#usage-modes)
+About usage modes read [here](https://github.com/masterlee998/db_converter#usage-modes).
 
-&nbsp;
+
 <p align="center">
   <img src="https://github.com/masterlee998/db_converter/blob/master/doc/args.png">
 </p>
-&nbsp;
+
+
+In all deployment modes two parameters are mandatory: `--packet-name` and `--db-name`.
 
 Ways to list target databases:
 
@@ -17,4 +19,15 @@ Ways to list target databases:
 --db-name=ALL,exclude:my_db_0*			# deployment on all databases except those matching the mask "my_db_0*"
 --db-name=ALL,exclude:my_db_0*,my_db_10		# deployment on all databases except those matching the mask "my_db_0*" and except "my_db_10"
 ```
+
+By default, conversion is performed in parallel (asynchronous) on all specified databases. In some cases, sequential execution in the specified order is required. To do this use the `--seq` key.
+
+Additional options that can be used with `--db-name` and `--packet-name` (one of the following):
+
+* `--status`
+* `--force`
+* `--wipe`
+* `--stop`
+* `--seq`
+* `--list`
 
