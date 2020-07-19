@@ -67,7 +67,7 @@ For a more convenient perception of the purpose of the packets (its name in the 
 | <b>dba_</b>task_name                                       | Administration utilities      |
 | <b>test_</b>some_test                                      | Test packages                 |
 | <b>alert_</b>notification_name                             | Notifications                 |
-| <b>maint_</b>task_name                                     | Periodic database maintenance |
+| <b>maint_</b>task_name                                     | Database maintenance          |
 | <b>YEARMONTH[DAY optional]_</b>TASK_NUMBER_short_descr     | Typical migration             |
 
 &nbsp;&nbsp;
