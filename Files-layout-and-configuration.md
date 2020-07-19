@@ -20,6 +20,17 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 
 `db_converter.conf` consists of the following sections:
 
-* `[databases]` - list of databases with connection strings. Databases names (aliases) must be unique
+* `[databases]` - list of databases with connection strings. Databases names (aliases) must be unique. If password contains special characters, then use URL encoding
 * `[main]` - section contains the main parameters of the db_converter
-* * `application_name` is the name of the application connected to database. This value is automatically postfixed with the name of the runned packet.
+* * `application_name` is a name of the application connected to database. This value is automatically postfixed with the name of the runned packet.
+* * `lock_observer_sleep_interval` - is a time interval in seconds after which the lock observer checks the status of active connections from db_converter and other active connections to the database
+* * `execute_sql` - enable execution of sql queries on the database. If `false`, queries are not executed on the database
+* * `conn_exception_sleep_interval` - is a time interval in seconds after which the connection to the database is re-established and the query is repeated if the connection was closed from the database side (by user, by timeout, or by `lock_observer`)
+* * `cancel_wait_tx_timeout` - cancel a `step`'s transaction if it has been waiting for another query to release the lock longer than the specified time (valid values correspond to the `interval` format, for example: `'3 minutes'`, `'60 seconds'`)
+* * `cancel_blocker_tx_timeout` - cancel the active transaction of a `step` **if another query waits** for its completion longer than the specified time (valid values correspond to the `cancel_wait_tx_timeout` parameter)
+* `[log]` - logging settings
+* * `log_level` - logging level. Possible values: `Debug`, `Info`, `Error`
+* * `log_sql` - if set to `1` then all SQL queries are logged
+* * `file_maxbytes` - is a maximum size of the log file in megabytes, upon reaching which the current one is renamed and a new one is created, in which messages continue to be written
+* * `file_backupcount` - is a maximum number of `.log` files, upon reaching which the rotation is performed
+* `[matterhook]` - settings for interaction with the mattermost messenger
