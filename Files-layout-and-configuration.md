@@ -26,7 +26,7 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 * * `lock_observer_sleep_interval` - is a time interval in seconds after which the lock observer checks the status of active connections from db_converter and other active connections to the database
 * * `execute_sql` - enable execution of sql queries on the database. If `false`, queries are not executed on the database
 * * `conn_exception_sleep_interval` - is a time interval in seconds after which the connection to the database is re-established and the query is repeated if the connection was closed from the database side (by user, by timeout, or by `lock_observer`)
-* * `cancel_wait_tx_timeout` - cancel a `step`'s transaction if it has been waiting for another query to release the lock longer than the specified time (valid values correspond to the `interval` format, for example: `'3 minutes'`, `'60 seconds'`)
+* * `cancel_wait_tx_timeout` - cancel a `step`'s transaction if it has been **waiting for another query to release the lock** longer than the specified time (valid values correspond to the `interval` format, for example: `'3 minutes'`, `'60 seconds'`)
 * * `cancel_blocker_tx_timeout` - cancel the active transaction of a `step` **if another query waits** for its completion longer than the specified time (valid values correspond to the `cancel_wait_tx_timeout` parameter)
 * `[log]` - logging settings
 * * `log_level` - logging level. Possible values: `Debug`, `Info`, `Error`
