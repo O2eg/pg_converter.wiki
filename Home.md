@@ -1,7 +1,7 @@
 Welcome to the db_converter wiki!
 
 <!--ts-->
-   * [Files layout](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration)
+   * [Files layout and configuration](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration)
    * [Parameters](https://github.com/masterlee998/db_converter/wiki/Parameters)
    * [Action tracker](#)
    * [meta_data.json description](#)
