@@ -1,4 +1,10 @@
+About usage modes read [here](https://github.com/masterlee998/db_converter#usage-modes)
 
+&nbsp;
+<p align="center">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/args.png">
+</p>
+&nbsp;
 
 Ways to list target databases:
 
@@ -11,3 +17,4 @@ Ways to list target databases:
 --db-name=ALL,exclude:my_db_0*			# deployment on all databases except those matching the mask "my_db_0*"
 --db-name=ALL,exclude:my_db_0*,my_db_10		# deployment on all databases except those matching the mask "my_db_0*" and except "my_db_10"
 ```
+
