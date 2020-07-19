@@ -2,6 +2,9 @@ Welcome to the db_converter wiki!
 
 <!--ts-->
    * [Files layout and configuration](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration)
+      * [Directories](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration#directories)
+      * [Config parameters](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration#config-parameters)
+      * [Packets naming convention](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration#packets-naming-convention)
    * [Parameters](https://github.com/masterlee998/db_converter/wiki/Parameters)
    * [Action tracker](#)
    * [meta_data.json description](#)
