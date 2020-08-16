@@ -6,7 +6,7 @@ Welcome to the db_converter wiki!
       * [Config parameters](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration#config-parameters)
       * [Packets naming convention](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration#packets-naming-convention)
    * [Command-line parameters](https://github.com/masterlee998/db_converter/wiki/Command-line-parameters)
-   * [Action tracker](#)
+   * [Action tracker](https://github.com/masterlee998/db_converter/wiki/Action-tracker)
    * [meta_data.json description](#)
       * [Packet types](#)
       * [client_min_messages](#)
