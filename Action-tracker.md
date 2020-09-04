@@ -37,8 +37,19 @@ The `dbc_actions` table consists of fields:
 The `dbc_locks` table consists of fields:
 
 * `name` - the name of packet being executed
-* `locked` - `true | false`
+* `locked` - `true | false`. If deployment was interrupted abnormally, then it is necessary to release the lock using the `--unlock` option before redeployment.
 * `dt` - date and time when the lock was created
 
 
 If the `action` was **unsuccessful** (for example, a syntax error in a step), then the description of the exception will be written to `dbc_steps.exception_descr` and can be read using the `--status` key. Upon successful completion of the step, the field containing the description of the exception is cleared.
+
+In addition to the statuses stored in the database, there are the following packet statuses:
+
+```python
+class PacketStatus(BasicEnum, Enum):
+    DONE = 'done'             # stored in dbc_packets.status
+    STARTED = 'started'       # stored in dbc_packets.status
+    EXCEPTION = 'exception'   # stored in dbc_packets.status
+    NEW = 'new'               # if record not exists in "dbc_packets" table
+    UNKNOWN = 'unknown'       # if target DB is not found
+```
