@@ -32,8 +32,8 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 * * `conn_exception_sleep_interval` - is a time interval in seconds after which the connection to the database is re-established and the query is repeated if the connection was closed from the database side (by user, by timeout, or by `lock_observer`)
 * * `cancel_wait_tx_timeout` - cancel a `step`'s transaction if it has been **waiting for another query to release the lock** longer than the specified time (valid values correspond to the `interval` format, for example: `'3 minutes'`, `'60 seconds'`)
 * * `cancel_blocker_tx_timeout` - cancel the active transaction of a `step` **if another query waits** for its completion longer than the specified time (valid values correspond to the `cancel_wait_tx_timeout` parameter)
-* * `detailed_traceback` - log detailed traceback when an exception occurs
-* * `db_name_all_confirmation` - prompt for confirmation of deployment
+* * `detailed_traceback` - log detailed traceback when an exception occurs, by default `True`
+* * `db_name_all_confirmation` - prompt for confirmation of deployment, by default `True`
 * * `schema_location` - specify a schema for placing `dbc_*` tables, by default `public`
 * `[log]` - logging settings
 * * `log_level` - logging level. Possible values: `Debug`, `Info`, `Error`
