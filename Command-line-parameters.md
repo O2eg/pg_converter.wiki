@@ -28,6 +28,8 @@ Deployment options:
 * `--force` - ignore the difference between packet hashes. If the first execution of packet was completed with an error not related to the connection and this packet was modified during the next launch, then execution requires confirmation without `--force` option
 * `--skip-step-cancel` - skip whole step on first error like `Deadlock`, `QueryCanceledError`
 * `--skip-action-cancel` - skip action errors like `Deadlock`, `QueryCanceledError`
+* `--conf` - override parameters of `conf/db_converter.conf`. JSON format.
+* `--placeholders` - replace placeholders in SQL code with the specified values. JSON format.
 
 Additional options that can be used with `--db-name` and `--packet-name` (one of the following):
 
