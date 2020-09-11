@@ -1,4 +1,4 @@
-Welcome to the db_converter wiki!
+Welcome to the `db_converter` wiki!
 
 <!--ts-->
    * [Files layout and configuration](https://github.com/masterlee998/db_converter/wiki/Files-layout-and-configuration)
