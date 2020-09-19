@@ -71,3 +71,7 @@ How to set up `meta_data.json` and incoming hooks in [mattermost](https://docs.m
 </a>
 </p>
 &nbsp;
+
+The behavior of output to messenger is determined by `hook.verbosity` parameter (an array of the following values):
+
+
