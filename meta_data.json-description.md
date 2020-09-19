@@ -25,6 +25,19 @@ General structure of `meta_data.json`:
 }
 ```
 
+The [client_min_messages](https://www.postgresql.org/docs/12/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS) field initializes the corresponding session variable and determines what level of messages will be displayed in the console during packet deployment:
+
+| Value            | Description |
+|:--------------------|:-------------|
+|ERROR|Only errors are displayed|
+|WARNING|This mode is used by default. Warnings and errors are displayed.|
+|NOTICE|The `raise notice` is displayed, plus the above|
+|LOG|The `raise log` is displayed, plus the above|
+|DEBUG1...DEBUG5|Debug mode|
+
+
+
+
 ## Packet types
 
 Possible values of `type` field:
