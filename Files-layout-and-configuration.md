@@ -47,7 +47,7 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 
 &nbsp;
 | Parameter            | Default value |
-|:--------------------:|:-------------:|
+|:---------------------|:--------------|
 | deadlock_timeout     | 100ms         |
 | statement_timeout    | 1h            |
 | vacuum_cost_limit    | 3000          |
@@ -66,7 +66,7 @@ For a more convenient perception of the purpose of the packets (its name in the 
 
 &nbsp;
 | Format                                                     | Description                   |
-|:----------------------------------------------------------:|:-----------------------------:|
+|:-----------------------------------------------------------|:------------------------------|
 | <b>dba_</b>task_name                                       | Administration utilities      |
 | <b>test_</b>some_test                                      | Test packages                 |
 | <b>alert_</b>notification_name                             | Notifications                 |
