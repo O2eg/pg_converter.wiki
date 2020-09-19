@@ -66,7 +66,7 @@ How to set up `meta_data.json` and incoming hooks in [mattermost](https://docs.m
 
 &nbsp;
 <p align="center">
-<a href="URL" target="_blank">
+<a href="https://github.com/masterlee998/db_converter/blob/master/doc/mattermost_conf.png" target="_blank">
   <img src="https://github.com/masterlee998/db_converter/blob/master/doc/mattermost_conf.png">
 </a>
 </p>
