@@ -52,8 +52,22 @@ Possible values of `type` field:
 | export_data | No | The transaction will be opened in `SET TRANSACTION READ ONLY` mode. Deployment result is not recorded to Action tracker. A package of this type should only have `SELECT` queries. The results of queries will be saved to files of the same name, taking into account the export settings - section `export_options`. [Example](https://github.com/masterlee998/db_converter/tree/master/packets/test_export_data) of `export_data` |
 
 
-## client_min_messages
-
-
 ## Hooks
 
+The `hook` object contains a description of interaction with the messenger. Previously, the `matterhook` section of `db_converter.conf` file must be configured, for example:
+
+```
+[matterhook]
+url = https://mm.site.org
+chat_keys = dbc-dba/973cq47o6tbhtnqwbibdduqkbi
+```
+
+How to set up `meta_data.json` and incoming hooks in [mattermost](https://docs.mattermost.com/developer/webhooks-incoming.html):
+
+&nbsp;
+<p align="center">
+<a href="URL" target="_blank">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/mattermost_conf.png">
+</a>
+</p>
+&nbsp;
