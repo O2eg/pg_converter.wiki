@@ -146,7 +146,7 @@ To see the result of `raise notice` in output, add `"client_min_messages": "NOTI
     "client_min_messages": "NOTICE",
     "hook": {
         ...
-        "verbosity": ["resultset"]
+        "verbosity": ["all"]
     }
 }
 ```
