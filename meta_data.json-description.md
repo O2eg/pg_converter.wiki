@@ -72,7 +72,7 @@ How to set up `meta_data.json` and incoming hooks in [mattermost](https://docs.m
 </p>
 &nbsp;
 
-## Hooks verbosity
+### Hooks verbosity
 
 Verbosity settings allows to customize notifications as well as the amount of information displayed. For example, some notifications can be addressed to all chat participants or to someone specific, depending on the result of `step`.
 
