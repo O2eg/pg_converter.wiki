@@ -11,7 +11,7 @@ Welcome to the `db_converter` wiki!
       * [Packet types](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#packet-types)
       * [client_min_messages](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#client_min_messages)
       * [Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks)
-   * [Generators and Placeholders](#)
-   * [Threads](#)
-   * [Use cases](#)
+   * [Generators and Placeholders](https://github.com/masterlee998/db_converter/wiki/Generators-and-Placeholders)
+   * [Threads](https://github.com/masterlee998/db_converter/wiki/Threads)
+   * [Use cases](https://github.com/masterlee998/db_converter/wiki/Use-cases)
 <!--te-->
