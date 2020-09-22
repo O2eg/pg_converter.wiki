@@ -11,6 +11,14 @@ There are two types of generators:
 
 An **object generator** is always a nested loop for a **schema generator**. Generators can also be used separately (schema generator only or object generator only).
 
+The logic of generators and placeholders is shown on diagram:
+
+<p align="center">
+<a href="https://github.com/masterlee998/db_converter/blob/master/doc/generators.png" target="_blank">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/generators.png">
+</a>
+</p>
+
 Basic illustration of using generators:
 
 ```sql
