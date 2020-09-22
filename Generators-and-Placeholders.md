@@ -19,6 +19,7 @@ The logic of generators and placeholders is shown on diagram:
 </a>
 </p>
 
+
 Basic illustration of using generators:
 
 ```sql
