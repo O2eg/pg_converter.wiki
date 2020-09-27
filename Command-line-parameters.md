@@ -56,3 +56,17 @@ The types of [errors](https://www.postgresql.org/docs/12/errcodes-appendix.html)
 
 If `--skip-*-errors` are not specified, then a re-transaction will be performed for the above exceptions, after `conn_exception_sleep_interval` seconds.
 All other types of exceptions will cause the packet deployment to complete, with the stack trace written to the `dbc_steps.exception_descr` table.
+
+
+### Overriding parameters
+
+The parameters of `db_converter.conf` can be overridden via the command line using `--conf` key, for example:
+
+```
+python38 db_converter.py \
+	--packet-name=dba_get_conf \
+	--db-name=dbc \
+        --conf="{'execute_sql':'False','cancel_wait_tx_timeout':'1 minutes'}"
+```
+
+Note: `json` object keys and values must be enclosed in **single quotes**. Parameter values with quotation marks must be specified without quotation marks (for example, `cancel_wait_tx_timeout`).
