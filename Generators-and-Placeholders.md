@@ -127,8 +127,20 @@ db_converter implements two types of placeholders:
 * placeholders from generators (`GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X`), considered above
 * placeholders from command line (`DBC_PL_X`)
 
+Placeholders can also be initialized from the command line. For this, a special placeholder prefix is provided `DBC_PL` and `--placeholders` key.
+
+```
+--placeholders="{'key':'value'}"
+```
+
+Note: `json` object keys and values must be enclosed in **single quotes**.
+
+`DBC_PL` - a mandatory prefix by which the search and replacement of a placeholder with a value occurs.
+
+
 <p align="center">
 <a href="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png" target="_blank">
   <img src="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png">
 </a>
 </p>
+
