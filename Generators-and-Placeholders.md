@@ -124,7 +124,11 @@ In some cases, the generator can use objects created during the `packet` executi
 
 db_converter implements two types of placeholders:
 
-* placeholders from generators (`GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X`)
+* placeholders from generators (`GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X`), considered above
 * placeholders from command line (`DBC_PL_X`)
 
-
+<p align="center">
+<a href="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png" target="_blank">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png">
+</a>
+</p>
