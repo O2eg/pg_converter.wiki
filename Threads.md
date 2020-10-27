@@ -21,3 +21,17 @@ class DBCCore:
     def worker_db_func(self, thread_name, db_conn_str, db_name, packet_name, read_only):
         ...
 ```
+
+For each processed database, one `lock_observer` thread is created, the tasks of which are:
+
+* tracking of the db_converter's queries that locks other queries from being executed and canceling the blocking query when the timeout is reached `cancel_blocker_tx_timeout`
+* tracking of the db_converter's queries that are waiting for unlocking the relation being processed and canceling the pending queries when the timeout is reached `cancel_wait_tx_timeout`
+
+The `lock_observer` thread exists as long as the `worker_db_func` linked by the name of the database being processed is running.
+
+The interrupted query is repeated via `conn_exception_sleep_interval`. The number of attempts is not limited.
+
+<p align="center">
+  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/dbc_thread_lock_observer.png">
+</p>
+&nbsp;
