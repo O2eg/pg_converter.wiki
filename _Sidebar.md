@@ -10,8 +10,8 @@
       * [Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks)
       * [Hooks verbosity](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks-verbosity)
    * [Transactional processing of objects and data](https://github.com/masterlee998/db_converter/wiki/Transactional-processing-of-objects-and-data)
-      * [Generators](https://github.com/masterlee998/db_converter/wiki/Generators-and-Placeholders#generators)
-      * [Placeholders](https://github.com/masterlee998/db_converter/wiki/Generators-and-Placeholders#placeholders)
+      * [Generators](https://github.com/masterlee998/db_converter/wiki/Transactional-processing-of-objects-and-data#generators)
+      * [Placeholders](https://github.com/masterlee998/db_converter/wiki/Transactional-processing-of-objects-and-data#placeholders)
    * [Threads](https://github.com/masterlee998/db_converter/wiki/Threads)
    * [Use cases](https://github.com/masterlee998/db_converter/wiki/Use-cases)
 <!--te-->
