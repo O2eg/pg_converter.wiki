@@ -29,9 +29,12 @@ For each processed database, one `lock_observer` thread is created, the tasks of
 
 The `lock_observer` thread exists as long as the `worker_db_func` linked by the name of the database being processed is running.
 
-The interrupted query is repeated via `conn_exception_sleep_interval`. The number of attempts is not limited.
+The interrupted query is repeated via `conn_exception_sleep_interval` seconds. The number of attempts is not limited.
 
+&nbsp;
 <p align="center">
   <img src="https://github.com/masterlee998/db_converter/blob/master/doc/dbc_thread_lock_observer.png">
 </p>
 &nbsp;
+
+The higher value of `cancel_wait_tx_timeout` and `cancel_blocker_tx_timeout` timeouts, the greater impact on performance of regular queries in case of lock intersections.
