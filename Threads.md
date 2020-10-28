@@ -1,9 +1,9 @@
-`db_converter` supports parallel deployment of packets. To implement this functionality, it is planned to create a pair of threads for each processed database:
+`db_converter` supports parallel deployment of packets. To implement this functionality, when `db_converter` is launched, a pair of threads is created for each processed database:
 
 * `lock_observer` - observes locks and manages executed queries
 * `worker_db_func` - performs **steps** and **actions**, and also decides to continue working or interrupt the package execution when various kinds of exceptions occur
 
-The `--seq` option disables parallel execution in cases when `--db-name` contains a comma-separated list of several bases, or has the value `ALL`.
+The `--seq` option disables parallel execution in cases when `--db-name` contains a comma-separated list of several bases, or has a value `ALL`.
 
 &nbsp;
 <p align="center">
@@ -29,7 +29,7 @@ For each processed database, one `lock_observer` thread is created, the tasks of
 
 The `lock_observer` thread exists as long as the `worker_db_func` linked by the name of the database being processed is running.
 
-The interrupted query is repeated via `conn_exception_sleep_interval` seconds. The number of attempts is not limited.
+The interrupted query is repeated via `conn_exception_sleep_interval` seconds if `--skip-step-cancel` or `--skip-action-cancel` is not enabled. The number of attempts is not limited. 
 
 &nbsp;
 <p align="center">
