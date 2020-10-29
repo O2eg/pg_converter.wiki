@@ -13,5 +13,6 @@
       * [Generators](https://github.com/masterlee998/db_converter/wiki/Transactional-processing-of-objects-and-data#generators)
       * [Placeholders](https://github.com/masterlee998/db_converter/wiki/Transactional-processing-of-objects-and-data#placeholders)
    * [Threads](https://github.com/masterlee998/db_converter/wiki/Threads)
+   * [Internals](https://github.com/masterlee998/db_converter/wiki/Internals)
    * [Use cases](https://github.com/masterlee998/db_converter/wiki/Use-cases)
 <!--te-->
