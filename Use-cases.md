@@ -2,13 +2,45 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## Alerts
 
+[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts.
+
 ### How to determine the low number of possible new connections
  
 Configure packet:
 
 ```bash
 cd db_converter/packets
-mkdir 
+mkdir alert_max_connections
+```
+
+```sql
+cat > alert_max_connections/01_step.sql << EOL
+SELECT format('Low number of free connections: %s (%s) [max_connections = %s]', T.c, T.v || '%', T.s)
+FROM (
+	SELECT
+		round(((select count(1) from pg_stat_activity) * 100)::numeric / setting::integer, 2) as v,
+		setting::integer - (select count(1) from pg_stat_activity) as c,
+		setting as s
+	FROM pg_settings
+	WHERE name = 'max_connections'
+) T WHERE T.v > 70
+EOL
+
+
+cat > alert_max_connections/meta_data.json << EOL
+{
+	"description": "Check available connections",
+	"type": "read_only",
+	"client_min_messages": "INFO",
+	"hook": {
+		"type": "matterhook",
+		"username": "db_converter",
+		"verbosity": ["resultset"],
+		"channel": "dbc-alert",
+		"message": ":warning: @here Found problem with max_connections:"
+	}
+}
+
 ```
 
 
