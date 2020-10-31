@@ -28,3 +28,10 @@ class DBCCore:
 
 For each processed database will be launched a pair of threads: `worker_db_func` and `lock_observer`.
 
+**Case 5** is successful, the packet status will be recorded as successful.
+
+**Case 3** causes it to sleep for `conn_exception_sleep_interval` seconds and reconnect or re-create the transaction.
+
+All other scenarios mean that package deployment was **not completed successfully**:
+  * an exception during work, for example, accessing a non-existent database object
+  * `db_converter`s work was interrupted
