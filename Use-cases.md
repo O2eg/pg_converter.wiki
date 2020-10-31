@@ -60,7 +60,17 @@ With a [properly](https://github.com/masterlee998/db_converter/wiki/meta_data.js
 
 ### How to detect locks
 
+Prepare the packet directory:
+
+```bash
+cd db_converter/packets
+mkdir alert_locks
 ```
+
+Make the packet and alert configuration:
+
+```sql
+cat > alert_locks/01_step.sql << EOL
 SELECT
        blocking_locks.pid AS blocker_pid,
        blocking_activity.usename AS blocker_user,
@@ -84,7 +94,22 @@ JOIN pg_catalog.pg_locks blocking_locks ON blocking_locks.locktype = blocked_loc
     AND blocking_locks.pid != blocked_locks.pid
 JOIN pg_catalog.pg_stat_activity blocking_activity ON blocking_activity.pid = blocking_locks.pid
 WHERE NOT blocked_locks.GRANTED and now() - blocked_activity.state_change > '1 minute'::interval
-LIMIT 10;
+LIMIT 10
+EOL
+
+cat > alert_locks/meta_data.json << EOL
+{
+	"description": "Check locks",
+	"type": "read_only",
+	"client_min_messages": "INFO",
+	"hook": {
+		"type": "matterhook",
+		"username": "db_converter",
+		"verbosity": ["resultset"],
+		"channel": "dbc-alert",
+		"message": ":warning: @here Found locks:"
+	}
+}
 ```
 
 ## DBA tasks
