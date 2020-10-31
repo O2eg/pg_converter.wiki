@@ -41,7 +41,6 @@ cat > alert_max_connections/meta_data.json << EOL
 		"message": ":warning: @here Found problem with max_connections:"
 	}
 }
-
 ```
 
 Run packet and check output:
@@ -58,8 +57,12 @@ python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
 
 With a [properly](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description) configured integration with mattermost, the message will be delivered to the corresponding chat.
 
+
 ## DBA tasks
 
+
+
 ## Dev tasks
+
 
 
