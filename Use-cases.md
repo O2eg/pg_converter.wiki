@@ -5,7 +5,7 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 [Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts.
 
 ### How to determine the low number of possible new connections
- 
+
 Prepare the packet directory:
 
 ```bash
@@ -27,7 +27,6 @@ FROM (
 	WHERE name = 'max_connections'
 ) T WHERE T.v > 70
 EOL
-
 
 cat > alert_max_connections/meta_data.json << EOL
 {
@@ -54,8 +53,10 @@ python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
 	----------------------------------------------------------------------
 	| alert                                                              |
 	----------------------------------------------------------------------
-	| Low number of free connections: 98 (6.67%) [max_connections = 105] |
+	| Low number of free connections: 10 (10%) [max_connections = 100] |
 ```
+
+With a [properly](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description) configured integration with mattermost, the message will be delivered to the corresponding chat.
 
 ## DBA tasks
 
