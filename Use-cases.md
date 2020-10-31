@@ -43,7 +43,7 @@ cat > alert_max_connections/meta_data.json << EOL
 }
 ```
 
-Run packet and check output:
+If statement returns a result, then a hook will be triggered to send a message to the mattermost. Run packet and check output:
 
 ```
 python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
