@@ -2,7 +2,7 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## Alerts
 
-[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts.
+[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. Launch of the alert package can be scheduled in `cron`.
 
 ### How to determine the low number of possible new connections
 
