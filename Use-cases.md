@@ -9,8 +9,8 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 Prepare the packet directory:
 
 ```bash
-cd db_converter/packets
-mkdir alert_max_connections
+cd db_converter
+mkdir packets/alert_max_connections
 ```
 
 Make the packet and alert configuration:
@@ -65,8 +65,8 @@ With a [properly](https://github.com/masterlee998/db_converter/wiki/meta_data.js
 Prepare the packet directory:
 
 ```bash
-cd db_converter/packets
-mkdir alert_locks
+cd db_converter
+mkdir packets/alert_locks
 ```
 
 Make the packet and alert configuration:
