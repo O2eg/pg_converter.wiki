@@ -88,7 +88,7 @@ SELECT
        blocked_locks.pid AS blocked_pid,
        blocked_activity.usename AS blocked_user,
        substring(blocked_activity.query FROM 0 FOR 64) AS blocked_statement,
-	   now() - blocked_activity.state_change as blocked_wait_time
+       now() - blocked_activity.state_change as blocked_wait_time
 FROM pg_catalog.pg_locks blocked_locks
 JOIN pg_catalog.pg_stat_activity blocked_activity ON blocked_activity.pid = blocked_locks.pid
 JOIN pg_catalog.pg_locks blocking_locks ON blocking_locks.locktype = blocked_locks.locktype
