@@ -1,5 +1,13 @@
 Various tasks can be solved using the `db_converter`. This page covers the most simple and useful examples. More examples see in [packets](https://github.com/masterlee998/db_converter/tree/master/packets) directory.
 
+
+## DBA tasks examples
+
+
+
+## Dev tasks examples
+
+
 ## Alerts examples
 
 [Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. Launch of the alert package can be scheduled in `cron`.
@@ -126,13 +134,4 @@ python3 db_converter.py --packet-name=alert_locks --db=name=some_db
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | 31651       | postgres     | select * from dbc.dbc_actions; select pg_sleep(5000); | 31670       | postgres     | vacuum full dbc.dbc_actions; | 0:41:33.131784    |
 ```
-
-
-## DBA tasks examples
-
-
-
-## Dev tasks examples
-
-
 
