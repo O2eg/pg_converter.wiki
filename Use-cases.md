@@ -55,7 +55,6 @@ python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
 	| alert                                                              |
 	----------------------------------------------------------------------
 	| Low number of free connections: 98 (6.67%) [max_connections = 105] |
-
 ```
 
 ## DBA tasks
