@@ -110,6 +110,7 @@ cat > alert_locks/meta_data.json << EOL
 		"message": ":warning: @here Found locks:"
 	}
 }
+EOL
 ```
 
 ## DBA tasks examples
