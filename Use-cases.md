@@ -43,7 +43,9 @@ cat > alert_max_connections/meta_data.json << EOL
 }
 ```
 
-If statement returns a result, then a hook will be triggered to send a message to the mattermost. Run packet and check output:
+If statement returns a result, then a hook will be triggered to send a message to the mattermost.
+
+Run packet and check output:
 
 ```
 python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
@@ -112,6 +114,19 @@ cat > alert_locks/meta_data.json << EOL
 }
 EOL
 ```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
+
+>>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| blocker_pid | blocker_user | blocker_statement                                     | blocked_pid | blocked_user | blocked_statement            | blocked_wait_time |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| 31651       | postgres     | select * from dbc.dbc_actions; select pg_sleep(5000); | 31670       | postgres     | vacuum full dbc.dbc_actions; | 0:41:33.131784    |
+```
+
 
 ## DBA tasks examples
 
