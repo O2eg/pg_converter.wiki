@@ -118,7 +118,7 @@ EOL
 Run packet and check output:
 
 ```
-python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
+python3 db_converter.py --packet-name=alert_locks --db=name=some_db
 
 >>
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
