@@ -15,7 +15,7 @@
    * [Threads](https://github.com/masterlee998/db_converter/wiki/Threads)
    * [Internals](https://github.com/masterlee998/db_converter/wiki/Internals)
    * [Use cases](https://github.com/masterlee998/db_converter/wiki/Use-cases)
-      * [Alerts](https://github.com/masterlee998/db_converter/wiki/Use-cases#alerts)
-      * [DBA tasks](https://github.com/masterlee998/db_converter/wiki/Use-cases#dba-tasks)
-      * [Dev tasks](https://github.com/masterlee998/db_converter/wiki/Use-cases#dev-tasks)
+      * [Alerts examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#alerts-examples)
+      * [DBA tasks examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#dba-tasks-examples)
+      * [Dev tasks examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#dev-tasks-examples)
 <!--te-->
