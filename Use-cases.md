@@ -6,16 +6,18 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ### How to determine the low number of possible new connections
  
-Configure packet:
+Prepare the packet directory:
 
 ```bash
 cd db_converter/packets
 mkdir alert_max_connections
 ```
 
+Make the packet and alert configuration:
+
 ```sql
 cat > alert_max_connections/01_step.sql << EOL
-SELECT format('Low number of free connections: %s (%s) [max_connections = %s]', T.c, T.v || '%', T.s)
+SELECT format('Low number of free connections: %s (%s) [max_connections = %s]', T.c, T.v || '%', T.s) as alert
 FROM (
 	SELECT
 		round(((select count(1) from pg_stat_activity) * 100)::numeric / setting::integer, 2) as v,
@@ -43,10 +45,18 @@ cat > alert_max_connections/meta_data.json << EOL
 
 ```
 
+Run packet and check output:
 
-Run packet:
+```
+python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
 
+>>
+	----------------------------------------------------------------------
+	| alert                                                              |
+	----------------------------------------------------------------------
+	| Low number of free connections: 98 (6.67%) [max_connections = 105] |
 
+```
 
 ## DBA tasks
 
