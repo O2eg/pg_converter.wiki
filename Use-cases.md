@@ -94,6 +94,7 @@ cat > delete_old_data/meta_data.json  << EOL
 EOL
 
 -- delete data older than 6 months in 1 week increments, one transaction deletes data in one week
+-- NOTE: taking into account the even distribution of data over time
 cat > delete_old_data/01_gen_obj.sql  << EOL
 with dates as (
 	 select
