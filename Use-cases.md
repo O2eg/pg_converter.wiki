@@ -34,6 +34,42 @@ Run packet and check output:
 python3 db_converter.py --packet-name=set_fillfactor_idx--db=name=some_db_*
 ```
 
+### Configure session parameters for certain users
+
+Prepare the packet directory:
+
+```bash
+cd db_converter
+mkdir packets/alter_user
+```
+
+Make a packet with one object generator:
+
+```sql
+cat > alter_user/01_gen_obj.sql  << EOL
+    select '' as maint, 'support_read'
+    union
+    select '' as maint, 'support_write'
+EOL
+
+cat > alter_user/01_step.sql << EOL
+    ALTER USER GEN_OBJ_FLD_1 RESET ALL;
+    ALTER USER GEN_OBJ_FLD_1 set work_mem = '50MB';
+    ALTER USER GEN_OBJ_FLD_1 set maintenance_work_mem = '50MB';
+    ALTER USER GEN_OBJ_FLD_1 set max_parallel_workers_per_gather = 0;
+    ALTER USER GEN_OBJ_FLD_1 set statement_timeout = '10min';
+    ALTER USER GEN_OBJ_FLD_1 set idle_in_transaction_session_timeout = '10min';
+    ALTER USER GEN_OBJ_FLD_1 set lock_timeout = '5min';
+EOL
+```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
+```
+
+
 ## Dev tasks examples
 
 
