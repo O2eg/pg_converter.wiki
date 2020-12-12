@@ -3,7 +3,36 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## DBA tasks examples
 
+### Change index fillfactor in specified schemes
 
+**Task:** there are several databases with a large number of schemes, it is necessary to change the `fillfactor` for certain indexes
+
+Prepare the packet directory:
+
+```bash
+cd db_converter
+mkdir packets/set_fillfactor_idx
+```
+
+Make a packet with one schema generator:
+
+```sql
+cat > set_fillfactor_idx/01_gen_nsp.sql  << EOL
+    SELECT '' as maint, nspname
+    FROM pg_namespace n
+    WHERE nspname like 'client_%_n'
+EOL
+
+cat > set_fillfactor_idx/01_step.sql << EOL
+    ALTER INDEX GEN_NSP_FLD_1.tbl_fld_idx SET (fillfactor = 70);
+EOL
+```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=set_fillfactor_idx--db=name=some_db_*
+```
 
 ## Dev tasks examples
 
