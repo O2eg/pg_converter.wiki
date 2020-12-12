@@ -71,7 +71,7 @@ python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
 
 ### Delete old data from huge table
 
-Task: delete data older than 6 months. The amount of data being deleted cannot be processed within a single transaction
+**Task:** delete data older than 6 months. The amount of data being deleted cannot be processed within a single transaction
 
 Prepare the packet directory:
 
