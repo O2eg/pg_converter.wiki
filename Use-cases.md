@@ -69,6 +69,81 @@ Run packet and check output:
 python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
 ```
 
+### Delete old data from huge table
+
+Prepare the packet directory:
+
+```bash
+cd db_converter
+mkdir packets/delete_old_data
+```
+
+Make a packet with one object generator:
+
+```sql
+cat > delete_old_data/meta_data.json  << EOL
+{
+	"type": "maintenance",
+	"postgresql": {
+		"statement_timeout": "10min"
+	}
+}
+EOL
+
+cat > delete_old_data/01_gen_obj.sql  << EOL
+with dates as (
+	 select
+		(select date_trunc('d', min(inserted)) from some_tbl)::TIMESTAMP WITHOUT TIME ZONE as date_a,
+		(select date_trunc('d', now() - interval '6 month'))::TIMESTAMP WITHOUT TIME ZONE as date_b
+)
+select
+	(
+		case when T.id % 10 = 1
+		then 'vacuum analyze some_tbl'
+		end
+	) as maint, T.a, T.b from (
+	with grid_a as (
+		select T.dt_a as dt_a, row_number() OVER () as id
+		from (
+			SELECT generate_series(
+				(select date_a - ('1 week'::interval) from dates),
+				(select date_b from dates),
+				'1 week'::interval
+			) as dt_a
+			union SELECT date_b from dates
+			ORDER BY 1
+		) T
+	),
+	grid_b as (
+		select T.dt_b as dt_b, row_number() OVER () as id
+		from (
+			SELECT generate_series(
+				(select date_a from dates),
+				(select date_b from dates),
+				'1 week'::interval
+			) as dt_b
+			union SELECT date_b from dates
+			ORDER BY 1
+		) T
+	)
+	SELECT A.dt_a as a, B.dt_b as b, A.id from grid_a A
+	join grid_b B on A.id = B.id
+) T;
+EOL
+
+cat > delete_old_data/01_step.sql << EOL
+	DELETE
+	FROM some_tbl
+	WHERE inserted >= 'GEN_OBJ_FLD_1' and inserted < 'GEN_OBJ_FLD_2'
+EOL
+```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
+```
+
 
 ## Dev tasks examples
 
