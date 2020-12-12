@@ -71,6 +71,8 @@ python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
 
 ### Delete old data from huge table
 
+Task: delete data older than 6 months. The amount of data being deleted cannot be processed within a single transaction
+
 Prepare the packet directory:
 
 ```bash
@@ -81,6 +83,7 @@ mkdir packets/delete_old_data
 Make a packet with one object generator:
 
 ```sql
+-- a packet of this type can be redeployed
 cat > delete_old_data/meta_data.json  << EOL
 {
 	"type": "maintenance",
@@ -90,6 +93,7 @@ cat > delete_old_data/meta_data.json  << EOL
 }
 EOL
 
+-- delete data older than 6 months in 1 week increments, one transaction deletes data in one week
 cat > delete_old_data/01_gen_obj.sql  << EOL
 with dates as (
 	 select
@@ -141,7 +145,7 @@ EOL
 Run packet and check output:
 
 ```
-python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
+python3 db_converter.py --packet-name=delete_old_data--db=name=some_db_*
 ```
 
 
