@@ -36,7 +36,7 @@ Run packet and check output:
 
 ```bash
 python3 db_converter.py --packet-name=create_user --db-name=ALL \
-   --placeholders='{"USER_NAME":"new_test_user","PASSW":"12345"}'
+   --placeholders="{'USER_NAME':'new_test_user','PASSW':'12345'}"
 
 >>
 	...
