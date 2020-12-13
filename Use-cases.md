@@ -3,6 +3,40 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## DBA tasks examples
 
+### Create user
+
+Prepare the packet directory:
+
+```bash
+cd db_converter
+mkdir packets/create_user
+```
+
+Make the packet with one object generator:
+
+```sql
+cat > create_user/01_gen_obj.sql  << EOL
+    SELECT '' as maint, 'md5' || md5('DBC_PL_PASSW' || 'DBC_PL_USER_NAME');
+EOL
+
+cat > create_user/01_step.sql << EOL
+    CREATE USER DBC_PL_USER_NAME WITH ENCRYPTED PASSWORD 'GEN_OBJ_FLD_1';
+EOL
+
+cat > create_user/02_step.sql << EOL
+    GRANT USAGE on SCHEMA public TO DBC_PL_USER_NAME;
+    ALTER DEFAULT PRIVILEGES FOR ROLE DBC_PL_USER_NAME
+        GRANT SELECT ON ALL TABLES TO DBC_PL_USER_NAME; 
+EOL
+```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=create_user --db=name=some_db_* \
+   --placeholders={"USER_NAME":"new_test_user","PASSW":"12345"}
+```
+
 ### Change index fillfactor in specified schemes
 
 **Task:** there are several databases with a large number of schemes, it is necessary to change the `fillfactor` for certain indexes
