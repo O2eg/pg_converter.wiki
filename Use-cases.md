@@ -15,15 +15,15 @@ mkdir packets/create_user
 Make the packet with one object generator:
 
 ```sql
-cat > create_user/01_gen_obj.sql  << EOL
+cat > packets/create_user/01_gen_obj.sql  << EOL
     SELECT '' as maint, 'md5' || md5('DBC_PL_PASSW' || 'DBC_PL_USER_NAME');
 EOL
 
-cat > create_user/01_step.sql << EOL
+cat > packets/create_user/01_step.sql << EOL
     CREATE USER DBC_PL_USER_NAME WITH ENCRYPTED PASSWORD 'GEN_OBJ_FLD_1';
 EOL
 
-cat > create_user/02_step.sql << EOL
+cat > packets/create_user/02_step.sql << EOL
     GRANT USAGE on SCHEMA public TO DBC_PL_USER_NAME;
     ALTER DEFAULT PRIVILEGES FOR ROLE DBC_PL_USER_NAME
         GRANT SELECT ON ALL TABLES TO DBC_PL_USER_NAME; 
