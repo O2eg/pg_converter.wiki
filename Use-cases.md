@@ -31,7 +31,7 @@ EOL
 Run packet and check output:
 
 ```
-python3 db_converter.py --packet-name=set_fillfactor_idx--db=name=some_db_*
+python3 db_converter.py --packet-name=set_fillfactor_idx --db=name=some_db_*
 ```
 
 ### Configure session parameters for certain users
@@ -66,8 +66,10 @@ EOL
 Run packet and check output:
 
 ```
-python3 db_converter.py --packet-name=alter_user--db=name=some_db_*
+python3 db_converter.py --packet-name=alter_user --db=name=some_db_*
 ```
+
+## Dev tasks examples
 
 ### Delete old data from huge table
 
@@ -80,7 +82,7 @@ cd db_converter
 mkdir packets/delete_old_data
 ```
 
-Make a packet with one object generator:
+Make the packet with one object generator:
 
 ```sql
 -- a packet of this type can be redeployed
@@ -146,11 +148,72 @@ EOL
 Run packet and check output:
 
 ```
-python3 db_converter.py --packet-name=delete_old_data--db=name=some_db_*
+python3 db_converter.py --packet-name=delete_old_data --db=name=some_db_*
 ```
 
+### Update all records in huge table
 
-## Dev tasks examples
+**Task:** Update all records in huge table. The amount of data being updated cannot be processed within a single transaction
+
+Prepare the packet directory:
+
+```bash
+cd db_converter
+mkdir packets/update_table
+```
+
+Make the packet with one object generator:
+
+```sql
+cat > update_table/01_gen_obj.sql  << EOL
+with pk_intervals as (
+	 select
+		(select min(id) from some_table) as point_a,
+		(select max(id) from some_table) as point_b
+)
+	select
+		(case when T.id % 1000 = 1 then 'vacuum analyze some_table' end) as maint,  -- "maint" is system field
+		T.a,	-- GEN_OBJ_FLD_1
+		T.b	-- GEN_OBJ_FLD_2
+	from (
+		with grid_a as (
+			select T.point_a as point_a, row_number() OVER () as id
+			from (
+				SELECT generate_series(
+					(select point_a from pk_intervals),
+					(select point_b from pk_intervals) + 50000,
+					50000
+				) as point_a
+				ORDER BY 1
+			) T
+		),
+		grid_b as (
+			select T.point_b as point_b, row_number() OVER () as id
+			from (
+				SELECT generate_series(
+					(select point_a from pk_intervals) + 50000,
+					(select point_b from pk_intervals) + 50000,
+					50000
+				) as point_b
+				ORDER BY 1
+			) T
+		)
+		SELECT A.point_a as a, B.point_b as b, A.id from grid_a A
+		join grid_b B on A.id = B.id
+	) T;
+EOL
+
+cat > update_table/01_step.sql << EOL
+    UPDATE some_table SET id_new = id
+    WHERE id >= GEN_OBJ_FLD_1 and id <= GEN_OBJ_FLD_2
+EOL
+```
+
+Run packet and check output:
+
+```
+python3 db_converter.py --packet-name=update_table --db=name=some_db_*
+```
 
 
 ## Alerts examples
