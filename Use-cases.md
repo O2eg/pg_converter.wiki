@@ -25,16 +25,24 @@ EOL
 
 cat > packets/create_user/02_step.sql << EOL
     GRANT USAGE on SCHEMA public TO DBC_PL_USER_NAME;
-    ALTER DEFAULT PRIVILEGES FOR ROLE DBC_PL_USER_NAME
-        GRANT SELECT ON ALL TABLES TO DBC_PL_USER_NAME; 
+	ALTER DEFAULT PRIVILEGES FOR ROLE DBC_PL_USER_NAME IN SCHEMA public
+		GRANT SELECT ON TABLES TO DBC_PL_USER_NAME;
 EOL
 ```
 
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=create_user --db=name=some_db_* \
-   --placeholders="{'USER_NAME':'new_test_user','PASSW':'12345'}"
+python3 db_converter.py --packet-name=create_user --db-name=some_db_* \
+   --placeholders='{"USER_NAME":"new_test_user","PASSW":"12345"}'
+```
+
+To remove user execute:
+
+```sql
+ALTER DEFAULT PRIVILEGES FOR ROLE new_test_user IN SCHEMA public
+   REVOKE SELECT ON TABLES FROM new_test_user;
+DROP USER new_test_user;
 ```
 
 ### Change index fillfactor in specified schemes
@@ -65,7 +73,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=set_fillfactor_idx --db=name=some_db_*
+python3 db_converter.py --packet-name=set_fillfactor_idx --db-name=some_db_*
 ```
 
 ### Configure session parameters for certain users
@@ -100,7 +108,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=alter_user --db=name=some_db_*
+python3 db_converter.py --packet-name=alter_user --db-name=some_db_*
 ```
 
 ## Dev tasks examples
@@ -182,7 +190,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=delete_old_data --db=name=some_db_*
+python3 db_converter.py --packet-name=delete_old_data --db-name=some_db_*
 ```
 
 ### Update all records in huge table
@@ -248,7 +256,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=update_table --db=name=some_db_*
+python3 db_converter.py --packet-name=update_table --db-name=some_db_*
 ```
 
 
@@ -300,7 +308,7 @@ If statement returns a result, then a hook will be triggered to send a message t
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
+python3 db_converter.py --packet-name=alert_max_connections --db-name=some_db
 
 >>
 	----------------------------------------------------------------------
@@ -370,7 +378,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=alert_locks --db=name=some_db
+python3 db_converter.py --packet-name=alert_locks --db-name=some_db
 
 >>
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
