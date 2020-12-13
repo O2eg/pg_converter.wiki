@@ -32,7 +32,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=create_user --db=name=some_db_* \
    --placeholders={"USER_NAME":"new_test_user","PASSW":"12345"}
 ```
@@ -64,7 +64,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=set_fillfactor_idx --db=name=some_db_*
 ```
 
@@ -99,7 +99,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=alter_user --db=name=some_db_*
 ```
 
@@ -181,7 +181,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=delete_old_data --db=name=some_db_*
 ```
 
@@ -247,7 +247,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=update_table --db=name=some_db_*
 ```
 
@@ -299,7 +299,7 @@ If statement returns a result, then a hook will be triggered to send a message t
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=alert_max_connections --db=name=some_db
 
 >>
@@ -369,7 +369,7 @@ EOL
 
 Run packet and check output:
 
-```
+```bash
 python3 db_converter.py --packet-name=alert_locks --db=name=some_db
 
 >>
