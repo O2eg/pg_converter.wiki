@@ -59,13 +59,13 @@ mkdir packets/set_fillfactor_idx
 Make a packet with one schema generator:
 
 ```sql
-cat > set_fillfactor_idx/01_gen_nsp.sql  << EOL
+cat > packets/set_fillfactor_idx/01_gen_nsp.sql  << EOL
     SELECT '' as maint, nspname
     FROM pg_namespace n
     WHERE nspname like 'client_%_n'
 EOL
 
-cat > set_fillfactor_idx/01_step.sql << EOL
+cat > packets/set_fillfactor_idx/01_step.sql << EOL
     ALTER INDEX GEN_NSP_FLD_1.tbl_fld_idx SET (fillfactor = 70);
 EOL
 ```
@@ -88,13 +88,13 @@ mkdir packets/alter_user
 Make a packet with one object generator:
 
 ```sql
-cat > alter_user/01_gen_obj.sql  << EOL
+cat > packets/alter_user/01_gen_obj.sql  << EOL
     select '' as maint, 'support_read'
     union
     select '' as maint, 'support_write'
 EOL
 
-cat > alter_user/01_step.sql << EOL
+cat > packets/alter_user/01_step.sql << EOL
     ALTER USER GEN_OBJ_FLD_1 RESET ALL;
     ALTER USER GEN_OBJ_FLD_1 set work_mem = '50MB';
     ALTER USER GEN_OBJ_FLD_1 set maintenance_work_mem = '50MB';
@@ -128,7 +128,7 @@ Make the packet with one object generator:
 
 ```sql
 -- a packet of this type can be redeployed
-cat > delete_old_data/meta_data.json  << EOL
+cat > packets/delete_old_data/meta_data.json  << EOL
 {
 	"type": "maintenance",
 	"postgresql": {
@@ -139,7 +139,7 @@ EOL
 
 -- delete data older than 6 months in 1 week increments, one transaction deletes data in one week
 -- NOTE: taking into account the uniform distribution of data over time
-cat > delete_old_data/01_gen_obj.sql  << EOL
+cat > packets/delete_old_data/01_gen_obj.sql  << EOL
 with dates as (
 	 select
 		(select date_trunc('d', min(inserted)) from some_tbl)::TIMESTAMP WITHOUT TIME ZONE as date_a,
@@ -180,7 +180,7 @@ select
 ) T;
 EOL
 
-cat > delete_old_data/01_step.sql << EOL
+cat > packets/delete_old_data/01_step.sql << EOL
 	DELETE
 	FROM some_tbl
 	WHERE inserted >= 'GEN_OBJ_FLD_1' and inserted < 'GEN_OBJ_FLD_2'
@@ -207,7 +207,7 @@ mkdir packets/update_table
 Make the packet with one object generator:
 
 ```sql
-cat > update_table/01_gen_obj.sql  << EOL
+cat > packets/update_table/01_gen_obj.sql  << EOL
 with pk_intervals as (
 	 select
 		(select min(id) from some_table) as point_a,
@@ -247,7 +247,7 @@ with pk_intervals as (
 	) T;
 EOL
 
-cat > update_table/01_step.sql << EOL
+cat > packets/update_table/01_step.sql << EOL
     UPDATE some_table SET id_new = id
     WHERE id >= GEN_OBJ_FLD_1 and id <= GEN_OBJ_FLD_2
 EOL
@@ -276,7 +276,7 @@ mkdir packets/alert_max_connections
 Make the packet and alert configuration:
 
 ```sql
-cat > alert_max_connections/01_step.sql << EOL
+cat > packets/alert_max_connections/01_step.sql << EOL
 SELECT format('Low number of free connections: %s (%s) [max_connections = %s]', T.c, T.v || '%', T.s) as alert
 FROM (
 	SELECT
@@ -288,7 +288,7 @@ FROM (
 ) T WHERE T.v > 70
 EOL
 
-cat > alert_max_connections/meta_data.json << EOL
+cat > packets/alert_max_connections/meta_data.json << EOL
 {
 	"description": "Check available connections",
 	"type": "read_only",
@@ -332,7 +332,7 @@ mkdir packets/alert_locks
 Make the packet and alert configuration:
 
 ```sql
-cat > alert_locks/01_step.sql << EOL
+cat > packets/alert_locks/01_step.sql << EOL
 SELECT
        blocking_locks.pid AS blocker_pid,
        blocking_activity.usename AS blocker_user,
@@ -359,7 +359,7 @@ WHERE NOT blocked_locks.GRANTED and now() - blocked_activity.state_change > '1 m
 LIMIT 10
 EOL
 
-cat > alert_locks/meta_data.json << EOL
+cat > packets/alert_locks/meta_data.json << EOL
 {
 	"description": "Check locks",
 	"type": "read_only",
