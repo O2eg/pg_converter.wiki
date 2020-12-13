@@ -172,7 +172,7 @@ with pk_intervals as (
 		(select max(id) from some_table) as point_b
 )
 	select
-		(case when T.id % 1000 = 1   -- each 1k transactions run vacuum analyze
+		(case when T.id % 1000 = 1   -- each 1K transactions run vacuum analyze
 			then 'vacuum analyze some_table' end
 		) as maint,  -- "maint" is a system field
 		T.a,	-- GEN_OBJ_FLD_1
