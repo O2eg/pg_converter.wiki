@@ -3,7 +3,7 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## DBA tasks examples
 
-### Create user
+### How to create user from command line
 
 **Task:** create read-only user in all databases
 
