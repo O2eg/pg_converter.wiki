@@ -5,6 +5,8 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ### Create user
 
+**Task:** create read-only user in all databases
+
 Prepare the packet directory:
 
 ```bash
@@ -33,7 +35,7 @@ EOL
 Run packet and check output:
 
 ```bash
-python3 db_converter.py --packet-name=create_user --db-name=some_db_* \
+python3 db_converter.py --packet-name=create_user --db-name=ALL \
    --placeholders='{"USER_NAME":"new_test_user","PASSW":"12345"}'
 
 >>
