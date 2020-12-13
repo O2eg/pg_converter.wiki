@@ -50,7 +50,8 @@ To remove user execute:
 
 ```sql
 ALTER DEFAULT PRIVILEGES FOR ROLE new_test_user IN SCHEMA public
-   REVOKE SELECT ON TABLES FROM new_test_user;
+   REVOKE ALL ON TABLES FROM new_test_user;
+REVOKE USAGE ON SCHEMA public FROM new_test_user;
 DROP USER new_test_user;
 ```
 
