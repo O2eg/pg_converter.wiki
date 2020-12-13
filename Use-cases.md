@@ -35,6 +35,13 @@ Run packet and check output:
 ```bash
 python3 db_converter.py --packet-name=create_user --db-name=some_db_* \
    --placeholders='{"USER_NAME":"new_test_user","PASSW":"12345"}'
+
+>>
+	...
+	Info: ('CREATE ROLE', None)
+	Info: ('GRANT', None)
+	Info: ('ALTER DEFAULT PRIVILEGES', None)
+	...
 ```
 
 To remove user execute:
