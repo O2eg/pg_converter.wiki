@@ -272,7 +272,7 @@ python3 db_converter.py --packet-name=update_table --db-name=some_db_*
 
 ## Alerts examples
 
-[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. Launch of the alert package can be scheduled in `cron`.
+[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. Launch of an alert package can be scheduled in `cron`.
 
 ### How to determine the low number of possible new connections
 
