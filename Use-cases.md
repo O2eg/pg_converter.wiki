@@ -397,7 +397,7 @@ python3 db_converter.py --packet-name=alert_locks --db-name=some_db
 | 31651       | postgres     | select * from dbc.dbc_actions; select pg_sleep(5000); | 31670       | postgres     | vacuum full dbc.dbc_actions; | 0:41:33.131784    |
 ```
 
-## Test examples
+## Unit test examples
 
 There are two types of testing:
 - unit tests for source code
