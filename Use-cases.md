@@ -480,5 +480,16 @@ EOL
 
 python38 tests/test_packets.py -v TestDBCPacketWithTestData
 >>
+    ...
+    Info: Thread 'manager_db_test_dbc_packets', DB 'test_dbc_packets', PID 6682, Packet 'dba_task', Step '01_step.sql': progress 0.0%
+    Info: 
+    ----------------------------------
+    | ?column? | ?column? | ?column? |
+    ----------------------------------
+    | 1        | 2        | 871      |
+    | 4        | 5        | 6        |
 
+    Info: <-------- Packet 'dba_task' finished for 'test_dbc_packets' database!
+    ...
+    Validating: 01_step.sql OK
 ```
