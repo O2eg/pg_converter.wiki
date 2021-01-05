@@ -397,3 +397,88 @@ python3 db_converter.py --packet-name=alert_locks --db-name=some_db
 | 31651       | postgres     | select * from dbc.dbc_actions; select pg_sleep(5000); | 31670       | postgres     | vacuum full dbc.dbc_actions; | 0:41:33.131784    |
 ```
 
+## Test examples
+
+There are two types of testing:
+- unit tests for source code
+- unit tests for packets (packages)
+
+Unit tests for packets are implemented in `TestDBCPacketWithTestData` class of [tests/test_packets.py](https://github.com/masterlee998/db_converter/blob/master/tests/test_packets.py) file.
+
+Let's consider some package for which needs to write a test:
+
+```bash
+cd db_converter
+mkdir packets/dba_task
+
+cat > packets/dba_task/01_step.sql << EOL
+select 1, 2, 3
+union
+select 4, 5, 6
+EOL
+```
+
+To create a test, it is enough to create an empty directory of the same name with `test_` prefix and run the test once:
+
+```
+python38 tests/test_packets.py -v TestDBCPacketWithTestData
+```
+
+The above example looks for all packages for which there is a test package with `test_` prefix. Then runs the test one in turn and then main and compares the results of the queries. Before starting each test, the `test_dbc_packets` database will be recreated.
+
+The first run will create `*.sql_out` files for each step:
+
+```bash
+cat packets/test_dba_task/01_step.sql_out
+>>
+[
+    [
+        [
+            1,
+            2,
+            3
+        ],
+        [
+            4,
+            5,
+            6
+        ]
+    ]
+]
+```
+
+When `*.sql_out` files exist, running of test compares the results of steps to contents of corresponding `*.sql_out` files. The test packet can contain data (like `CREATE TABLE, INSERT, ..` necessary for testing queries.
+
+In some cases, the recordset values may change depending on various factors. For such cases, the keyword `<SKIP>` is provided:
+
+```bash
+cd db_converter
+mkdir packets/dba_task
+
+cat > packets/dba_task/01_step.sql << EOL
+select 1, 2, floor(random() * 1000 + 1)::int
+union
+select 4, 5, 6
+EOL
+
+cat > packets/test_dba_task/01_step.sql_out << EOL
+[
+    [
+        [
+            1,
+            2,
+            <SKIP>
+        ],
+        [
+            4,
+            5,
+            6
+        ]
+    ]
+]
+EOL
+
+python38 tests/test_packets.py -v TestDBCPacketWithTestData
+>>
+
+```
