@@ -46,7 +46,7 @@ python3 db_converter.py --packet-name=create_user --db-name=ALL \
 	...
 ```
 
-To remove user execute:
+To remove the user, run:
 
 ```sql
 ALTER DEFAULT PRIVILEGES FOR ROLE new_test_user IN SCHEMA public
@@ -55,7 +55,7 @@ REVOKE USAGE ON SCHEMA public FROM new_test_user;
 DROP USER new_test_user;
 ```
 
-### Change index fillfactor in specified schemes
+### Change index fillfactor in specified schemas
 
 **Task:** there are several databases with a large number of schemes, it is necessary to change the `fillfactor` for certain indexes
 
@@ -66,7 +66,7 @@ cd db_converter
 mkdir packets/set_fillfactor_idx
 ```
 
-Make a packet with one schema generator:
+Make the packet with one schema generator:
 
 ```sql
 cat > packets/set_fillfactor_idx/01_gen_nsp.sql  << EOL
@@ -95,7 +95,7 @@ cd db_converter
 mkdir packets/alter_user
 ```
 
-Make a packet with one object generator:
+Make the packet with one object generator:
 
 ```sql
 cat > packets/alter_user/01_gen_obj.sql  << EOL
