@@ -46,7 +46,7 @@ There is also a separate configuration file for tests `db_converter_test.conf`.
 * `[postgresql]` - session variables. This section is optional. May contain the following parameters:
 
 | Parameter            | Default value |
-|:---------------------|:--------------|
+|----------------------|---------------|
 | deadlock_timeout     | 100ms         |
 | statement_timeout    | 1h            |
 | vacuum_cost_limit    | 3000          |
@@ -61,7 +61,7 @@ For boolean parameters (such as `execute_sql`, `log_sql`) values can be specifie
 For a more convenient perception of the purpose of the packets (its name in the `.log` files and in `application_name`), it is recommended to adhere to the following naming format:
 
 | Format                                                     | Description                   |
-|:-----------------------------------------------------------|:------------------------------|
+|------------------------------------------------------------|-------------------------------|
 | <b>dba_</b>task_name                                       | Administration utilities      |
 | <b>test_</b>some_test                                      | Test packages                 |
 | <b>alert_</b>notification_name                             | Notifications                 |
