@@ -69,4 +69,4 @@ For a more convenient perception of the purpose of the packets (its name in the 
 | <b>YEARMONTH[DAY optional]_</b>TASK_NUMBER_short_descr     | Typical migration             |
 
 
-All packets with `dba_`, `alert_` and `test_` prefixes are automatically used in unit tests. About how to write unit test for a packet, see the section [Unit test examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#unit-test-examples).
+All packets with `dba_`, `alert_` and `test_` prefixes are automatically used in unit tests. About how to write unit test for a packet, see [Unit test examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#unit-test-examples) section.
