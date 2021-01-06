@@ -403,7 +403,7 @@ There are two types of testing:
 - unit tests for source code
 - unit tests for packets (packages)
 
-Unit tests for packets are implemented in `TestDBCPacketWithTestData` class of [tests/test_packets.py](https://github.com/masterlee998/db_converter/blob/master/tests/test_packets.py) file.
+Unit tests for packets are implemented in `DBCPacketUnitTest` class of [tests/test_packets.py](https://github.com/masterlee998/db_converter/blob/master/tests/test_packets.py) file.
 
 Let's consider some package for which needs to write a test:
 
@@ -421,7 +421,7 @@ EOL
 To create a test, it is enough to create an empty directory of the same name with `test_` prefix and run the test once:
 
 ```
-python38 tests/test_packets.py -v TestDBCPacketWithTestData
+python38 tests/test_packets.py -v DBCPacketUnitTest
 ```
 
 The above example looks for all packages for which there is a test package with `test_` prefix. Then runs the test one in turn and then main and compares the results of the queries. Before starting each test, the `test_dbc_packets` database will be recreated.
@@ -478,7 +478,7 @@ cat > packets/test_dba_task/01_step.sql_out << EOL
 ]
 EOL
 
-python38 tests/test_packets.py -v TestDBCPacketWithTestData
+python38 tests/test_packets.py -v DBCPacketUnitTest
 >>
     ...
     Info: Thread 'manager_db_test_dbc_packets', DB 'test_dbc_packets', PID 6682, Packet 'dba_task', Step '01_step.sql': progress 0.0%
