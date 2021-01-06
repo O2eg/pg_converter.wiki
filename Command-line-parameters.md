@@ -20,7 +20,7 @@ Ways to list target databases:
 --db-name=ALL,exclude:my_db_0*,my_db_10		# deployment on all databases except those matching the mask "my_db_0*" and except "my_db_10"
 ```
 
-By default, conversion is performed in parallel (asynchronous) mode on all specified databases. In some cases, sequential execution in the specified order is required. To do this use the `--seq` key.
+By default, the conversion is performed in parallel (asynchronous) mode on all specified databases. In some cases, sequential execution in the specified order is required. To do this use the `--seq` key.
 
 Deployment options:
 
@@ -35,7 +35,7 @@ Additional options that can be used with `--db-name` and `--packet-name` (one of
 
 * `--status` - get status of the packet for specified base (possible statuses: `done`, `started`, `exception`, `new`)
 * `--wipe` - delete information about `--packet-name` from action tracker (`dbc_*` tables)
-* `--stop` - execute `pg_terminate_backend` for all db_converter's connections with specific packet name
+* `--stop` - execute `pg_terminate_backend` for all `db_converter`'s connections with specific packet name
 * `--list` - list all databases according `--db-name` mask
 * `--unlock` - unlock the specified packet (delete row from `dbc_locks` table)
 
@@ -55,7 +55,7 @@ The types of [errors](https://www.postgresql.org/docs/12/errcodes-appendix.html)
 | DeadlockError       | 40P01 | Class 40 - Transaction Rollback  |
 
 If `--skip-*-errors` are not specified, then a re-transaction will be performed for the above exceptions, after `conn_exception_sleep_interval` seconds.
-All other types of exceptions will cause the packet deployment to complete, with the stack trace written to the `dbc_steps.exception_descr` table.
+All other types of exceptions will cause the packet deployment to complete, with a traceback written to the `dbc_steps.exception_descr` table.
 
 
 ### Overriding parameters
