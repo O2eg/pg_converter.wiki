@@ -69,4 +69,4 @@ python38 db_converter.py \
         --conf="{'execute_sql':'False','cancel_wait_tx_timeout':'1 minutes'}"
 ```
 
-Note: `json` object keys and values must be enclosed in **single quotes**. Parameter values with quotation marks must be specified without quotation marks (for example, `cancel_wait_tx_timeout`).
+Note: `json` object keys and values must be enclosed in **single quotes**. Parameter values with quotation marks (from `db_converter.conf`) must be specified in command line without quotation marks (for example, `cancel_wait_tx_timeout`).
