@@ -34,4 +34,4 @@ For each processed database will be launched a pair of threads: `worker_db_func`
 
 All other scenarios mean that package deployment was **not completed successfully**:
   * an exception during work, for example, accessing a non-existent database object
-  * `db_converter`s work was interrupted
+  * `db_converter`'s work was interrupted
