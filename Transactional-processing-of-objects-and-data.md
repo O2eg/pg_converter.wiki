@@ -118,7 +118,7 @@ cat > packets/rename_tbls/01_step.sql << EOL
 EOL
 ```
 
-In some cases, the generator can use objects created during the `packet` execution, for this there is a `run_once.sql` file that is executed as the first step. It is in this file that the creation of objects that be used in generators. Such an implementation was done because before executing of first `step`, the generators are started **first** and results of generators are stored in memory and then, in the process of performing the steps, they are substituted in the places of the corresponding placeholders. This validates the contents of generators before the changes are applied to the database.
+In some cases, the generator can use objects created during `packet` execution, for this there is a `run_once.sql` file that is executed as the first step. It is in this file that the creation of objects that be used in generators. Such an implementation was done because before executing of first `step`, the generators are started **first** and results of generators are stored in memory and then, in the process of performing the steps, they are substituted in the places of the corresponding placeholders. This validates the contents of generators before the changes are applied to the database.
 
 ## Placeholders
 
