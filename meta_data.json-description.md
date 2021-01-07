@@ -45,11 +45,11 @@ Possible values of `type` field:
 
 | Value            | Action tracker | Description |
 |:--------------------:|:-------------:|:-------------|
-| default | Yes | If the `type` field is not initialized or has the value `default`, then the package is tracked in the target database during deployment. The entire content of `meta_data.json` will be written to `dbc_packets.meta_data` |
-| read_only | No | The transaction will be opened in `SET TRANSACTION READ ONLY` mode. This mode can be used to implement notifications when the DB state does not change. When launching packet of this type, the execution result is not recorded in the target database, i.e. the packet can be launched an unlimited number of times. Read only packet [example](https://github.com/masterlee998/db_converter/tree/master/packets/dba_get_conf). |
-| no_commit | No | The transaction of this packet type is rolled back. The result of the execution is not recorded. This mode is appropriate for implementing notifications when the state of the database does not change, but auxiliary temporary tables are required during the execution of the query.|
+| default | Yes | If the `type` field is not initialized or has a `default` value, then a package is tracked in target database during deployment. The entire content of `meta_data.json` will be written to `dbc_packets.meta_data` |
+| read_only | No | A transaction will be opened in `SET TRANSACTION READ ONLY` mode. This mode can be used to implement notifications when the DB state does not change. When launching a packet of this type, the execution result is not recorded in the target database, i.e. the packet can be launched an unlimited number of times. Read only packet [example](https://github.com/masterlee998/db_converter/tree/master/packets/dba_get_conf). |
+| no_commit | No | A transaction of this packet type will be rolled back. The result of an execution is not recorded. This mode is appropriate for implementing notifications when the state of the database does not change and auxiliary temporary tables are required during the execution of the query.|
 | maintenance | No | A package of this type can change the database structure and data, but the deployment result is not recorded. This mode is appropriate for implementing periodic database maintenance, for example, clearing old data. See [example](https://github.com/masterlee998/db_converter/tree/master/packets/test_insert_delete_select). |
-| export_data | No | The transaction will be opened in `SET TRANSACTION READ ONLY` mode. Deployment result is not recorded to Action tracker. A package of this type should only have `SELECT` queries. The results of queries will be saved to files of the same name, taking into account the export settings - section `export_options`. [Example](https://github.com/masterlee998/db_converter/tree/master/packets/test_export_data) of `export_data` |
+| export_data | No | A transaction will be opened in `SET TRANSACTION READ ONLY` mode. Deployment result is not recorded to Action tracker. A package of this type should only have `SELECT` queries. The results of queries will be saved to files of the same name, taking into account the export settings - section `export_options`. [Example](https://github.com/masterlee998/db_converter/tree/master/packets/test_export_data) of `export_data` |
 
 
 ## Hooks
@@ -74,7 +74,7 @@ How to set up `meta_data.json` and incoming hooks in [mattermost](https://docs.m
 
 ### Hooks verbosity
 
-Verbosity settings allows to customize notifications as well as the amount of information displayed. For example, some notifications can be addressed to all chat participants or to someone specific, depending on the result of `step`.
+The verbosity settings allows to customize the notifications as well as the amount of information displayed. For example, some notifications can be addressed to all chat participants or to someone specific, depending on the result of `step`.
 
 Consider an example of a one-step `packet` with the following commands:
 
@@ -88,7 +88,7 @@ $$;
 select version();
 ```
 
-The behavior of output to messenger is determined by `hook.verbosity` parameter.
+The behavior of an output to messenger is determined by the `hook.verbosity` parameter.
 
 `"hook"."verbosity": ["resultset"]` - displays the result of queries:
 
