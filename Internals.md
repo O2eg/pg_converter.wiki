@@ -1,6 +1,6 @@
-This page shows the basic logic of packet processing. Common logic and handling exceptions is implemented in the `worker_db_func` method of [DBCCore](https://github.com/masterlee998/db_converter/blob/master/dbccore/dbccore.py) class and in local function `steps_processing`, which calls the `execute_step` or `execute_ro_step` method depending on the type of package (read-only or any other type).
+This page shows the basic logic of packet processing. The common logic and handling exceptions is implemented in the `worker_db_func` method of [DBCCore](https://github.com/masterlee998/db_converter/blob/master/dbccore/dbccore.py) class and in local function `steps_processing`, which calls the `execute_step` or `execute_ro_step` method depending on the packet type (read-only or any other type).
 
-The exception filters are in the `execute_step` and `worker_db_func` methods. The logic for reconnecting in case of an exception is implemented in the main loop of `worker_db_func` method.
+The exception filters are in the `execute_step` and `worker_db_func` methods. The reconnection logic in case of an exception is implemented in the main loop of `worker_db_func` method.
 
 ```python
 class DBCCore:
