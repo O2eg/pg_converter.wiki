@@ -135,7 +135,7 @@ Placeholders can also be initialized from the command line. For this, a special 
 
 Note: `json` object keys and values must be enclosed in **single quotes**.
 
-`DBC_PL` - is a mandatory prefix by which the search and replacement of a placeholder with a value occurs.
+`DBC_PL` - is a required prefix by which the search and replacement of a placeholder with a value occurs.
 
 
 <p align="center">
