@@ -24,8 +24,8 @@ class DBCCore:
 
 For each processed database, one `lock_observer` thread is created, the tasks of which are:
 
-* tracking of the db_converter's queries that locks other queries from being executed and canceling the blocking query when the timeout is reached `cancel_blocker_tx_timeout`
-* tracking of the db_converter's queries that are waiting for unlocking the relation being processed and canceling the pending queries when the timeout is reached `cancel_wait_tx_timeout`
+* tracking of the `db_converter`'s queries that locks other queries from being executed and canceling the blocking query when the timeout is reached `cancel_blocker_tx_timeout`
+* tracking of the `db_converter`'s queries that are waiting for unlocking the relation being processed and canceling the pending queries when the timeout is reached `cancel_wait_tx_timeout`
 
 The `lock_observer` thread exists as long as the `worker_db_func` linked by the name of the database being processed is running.
 
