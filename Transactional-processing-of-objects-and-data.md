@@ -87,7 +87,7 @@ cat > packets/rename_tbls/01_step.sql << EOL
 EOL
 ```
 
-There is no fundamental difference in how to name the generator **schema generator** or **object generator**, in this case. The naming was introduced for more convenient perception of file names and placeholder names.
+In this case, there is no fundamental difference in how to name the generator **schema generator** or **object generator**. The naming was introduced for more convenient perception of a file names and placeholder names.
 
 In the considered above example, one generator was enough to solve the task. Two generators could be required if the list of tables was strictly defined and not selected by mask. Then the solution would look like this:
 
