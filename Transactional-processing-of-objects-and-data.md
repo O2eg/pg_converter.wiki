@@ -1,6 +1,6 @@
 ## Generators
 
-[Generator](https://github.com/masterlee998/db_converter#terminology) is a SQL query that returns a set of values that can be used in a `step`.
+A [generator](https://github.com/masterlee998/db_converter#terminology) is a SQL query that returns the set of values that can be used in a `step`.
 
 Placeholders is a variables of `GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X` format, which are replaced by the values returned by `generator`, where `X` is the field index from the generator tuple. A field with a zero index cannot be used, because reserved for a service command (like `vacuum`) that is not recorded in the Action Tracker (`dbc_ *` tables). In case when a maintenance command is not required, the `maint` field must equal `null` or `zero-length` string. Alias `maint` are required.
 
