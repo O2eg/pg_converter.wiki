@@ -37,4 +37,4 @@ The interrupted query is repeated via `conn_exception_sleep_interval` seconds if
 </p>
 &nbsp;
 
-The higher value of `cancel_wait_tx_timeout` and `cancel_blocker_tx_timeout` timeouts, the greater impact on performance of regular queries in case of lock intersections.
+The higher value of `cancel_wait_tx_timeout` and `cancel_blocker_tx_timeout` timeouts, the greater impact on performance of regular queries in case of the lock intersections.
