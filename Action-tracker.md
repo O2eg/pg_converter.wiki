@@ -7,41 +7,41 @@ When the database conversion (migration) is started for the first time, four tab
 
 The `dbc_packets` table consists of fields:
 
-* `name` - the name of packet being executed
-* `status` - packet status. Possible values:
+* `name` - is a name of packet being executed
+* `status` - is a packet status. Possible values:
 * * `started` - the conversion for this package has been started, but not completed, i.e. may have been **interrupted** or is **in progress**
 * * `exception` - an exception occurred during conversion
 * * `done` - deployment completed successfully
-* `dt` - date and time of the 1st start of conversion
-* `packet_hash` - hash of all packet contents
-* `meta_data` - jsonb format field to which the content of the `meta_data.json` file is written
+* `dt` - is a date and time of the 1st start of conversion
+* `packet_hash` - is a hash of all packet contents
+* `meta_data` - is a jsonb format field to which the content of the `meta_data.json` file is written
 
 The `dbc_steps` table consists of fields:
 
-* `name` - sql file (step) name
-* `packet_id` - foreign key to `dbc_packets.id`
-* `status` - state of the `step`. Possible values:
-* * `started` - transaction (step) is in progress
+* `name` - is a SQL file (step) name
+* `packet_id` - is the foreign key to `dbc_packets.id`
+* `status` - is a state of the `step`. Possible values:
+* * `started` - a transaction (step) is in progress
 * * `exception` - an exception occurred while executing a transaction
-* * `done` - transaction completed successfully
-* `dt` - the date and time of the start of transaction, if the `step` has no placeholders
-* `exception_descr` - description of the exception, if it happened during the `step` or `action`
+* * `done` - a transaction completed successfully
+* `dt` - is a date and time when the transaction started, if the `step` has no placeholders
+* `exception_descr` - is a description of exception, if it happened during the `step` or `action`
 
 The `dbc_actions` table consists of fields:
 
-* `dt` - date and time of the `action`
-* `packet_id` - foreign key to `dbc_packets.id`
-* `step_id` - foreign key to `dbc_steps.id`
-* `step_hash` - hash of the SQL query that was executed in database, i.e. with considering the substitution of the generator values, if any
+* `dt` - is a date and time of the `action`
+* `packet_id` - is the foreign key to `dbc_packets.id`
+* `step_id` - is the foreign key to `dbc_steps.id`
+* `step_hash` - is a hash of the SQL query that was executed in database, i.e. with considering the substitution of the generator values, if any
 
 The `dbc_locks` table consists of fields:
 
-* `name` - the name of packet being executed
+* `name` - is a name of packet being executed
 * `locked` - `true | false`. If deployment was interrupted abnormally, then it is necessary to release the lock using the `--unlock` option before redeployment.
-* `dt` - date and time when the lock was created
+* `dt` - is a date and time when the lock was created
 
 
-If the `action` was **unsuccessful** (for example, a syntax error in a step), then the description of the exception will be written to `dbc_steps.exception_descr` and can be read using the `--status` key. Upon successful completion of the step, the field containing the description of the exception is cleared.
+If an `action` was **unsuccessful** (for example, a syntax error in a step), then the description of the exception will be written to `dbc_steps.exception_descr` and can be read using the `--status` key. Upon successful completion of the step, the field containing the description of the exception is cleared.
 
 In addition to the statuses stored in the database, there are the following packet statuses:
 
