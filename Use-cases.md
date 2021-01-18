@@ -3,9 +3,9 @@ Various tasks can be solved using the `db_converter`. This page covers the most 
 
 ## DBA tasks examples
 
-### How to create user from command line
+### How to create a user from the command line
 
-**Task:** create read-only user in all databases
+**Task:** create a read-only user in all databases
 
 Prepare the packet directory:
 
@@ -57,7 +57,7 @@ DROP USER new_test_user;
 
 ### Change index fillfactor in specified schemas
 
-**Task:** there are several databases with a large number of schemes, it is necessary to change the `fillfactor` for certain indexes
+**Task:** there are several databases with a large number of schemes. It is necessary to change the `fillfactor` for certain indexes
 
 Prepare the packet directory:
 
@@ -80,7 +80,7 @@ cat > packets/set_fillfactor_idx/01_step.sql << EOL
 EOL
 ```
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=set_fillfactor_idx --db-name=some_db_*
@@ -115,7 +115,7 @@ cat > packets/alter_user/01_step.sql << EOL
 EOL
 ```
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=alter_user --db-name=some_db_*
@@ -123,9 +123,9 @@ python3 db_converter.py --packet-name=alter_user --db-name=some_db_*
 
 ## Dev tasks examples
 
-### Delete old data from huge table
+### Delete old data from a huge table
 
-**Task:** delete data older than 6 months. The amount of data being deleted cannot be processed within a single transaction
+**Task:** delete data older than 6 months. The data being deleted cannot be processed within a single transaction
 
 Prepare the packet directory:
 
@@ -147,7 +147,7 @@ cat > packets/delete_old_data/meta_data.json  << EOL
 }
 EOL
 
--- delete data older than 6 months in 1 week increments, one transaction deletes data in one week
+-- delete data older than six months in 1-week increments; the one transaction deletes data in one week
 -- NOTE: taking into account the uniform distribution of data over time
 cat > packets/delete_old_data/01_gen_obj.sql  << EOL
 with dates as (
@@ -157,7 +157,7 @@ with dates as (
 )
 select
 	(
-		case when T.id % 10 = 1    -- each 10 transactions run vacuum analyze
+		case when T.id % 10 = 1    -- every 10 transactions run vacuum analyze
 		then 'vacuum analyze some_tbl'
 		end
 	) as maint, T.a, T.b from (
@@ -197,15 +197,15 @@ cat > packets/delete_old_data/01_step.sql << EOL
 EOL
 ```
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=delete_old_data --db-name=some_db_*
 ```
 
-### Update all records in huge table
+### Update all records in a huge table
 
-**Task:** Update all records in huge table. The amount of data being updated cannot be processed within a single transaction
+**Task:** Update all records in a huge table. The data being updated cannot be processed within a single transaction
 
 Prepare the packet directory:
 
@@ -263,7 +263,7 @@ cat > packets/update_table/01_step.sql << EOL
 EOL
 ```
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=update_table --db-name=some_db_*
@@ -272,7 +272,7 @@ python3 db_converter.py --packet-name=update_table --db-name=some_db_*
 
 ## Alerts examples
 
-[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. Launch of an alert package can be scheduled in `cron`.
+[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. The launch of an alert package can be scheduled in `cron`.
 
 ### How to determine the low number of possible new connections
 
@@ -313,9 +313,9 @@ cat > packets/alert_max_connections/meta_data.json << EOL
 }
 ```
 
-If statement returns a result, then a hook will be triggered to send a message to the mattermost.
+If the statement returns a result, then a hook will be triggered to send a message to the mattermost.
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=alert_max_connections --db-name=some_db
@@ -385,7 +385,7 @@ cat > packets/alert_locks/meta_data.json << EOL
 EOL
 ```
 
-Run packet and check output:
+Run packet and check the output:
 
 ```bash
 python3 db_converter.py --packet-name=alert_locks --db-name=some_db
@@ -418,7 +418,7 @@ select 4, 5, 6
 EOL
 ```
 
-To create a test, it is enough to create an empty directory of the same name with `test_` prefix and run the test once:
+To create a test, it is enough to make an empty directory of the same name with `test_` prefix and run the test once:
 
 ```
 python38 tests/test_packets.py -v DBCPacketUnitTest
@@ -447,7 +447,7 @@ cat packets/test_dba_task/01_step.sql_out
 ]
 ```
 
-When `*.sql_out` files exist, running of test compares the results of steps to contents of corresponding `*.sql_out` files. The test packet can contain data (like `CREATE TABLE, INSERT, ..` necessary for testing queries.
+When `*.sql_out` files exist, running of test compares the results of steps to contents of the corresponding `*.sql_out` files. The test packet can contain data (like `CREATE TABLE, INSERT, ..` necessary for testing queries.
 
 In some cases, the recordset values may change depending on various factors. For such cases, the keyword `<SKIP>` is provided:
 
