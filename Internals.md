@@ -28,7 +28,7 @@ class DBCCore:
 
 For each processed database will be launched a pair of threads: `worker_db_func` and `lock_observer`.
 
-**Case 5** is successful, the packet status will be recorded as successful.
+**Case 5** is successful, and the packet status will be recorded as successful.
 
 **Case 3** causes the `db_converter` to sleep for `conn_exception_sleep_interval` seconds and reconnect or re-create a transaction.
 
