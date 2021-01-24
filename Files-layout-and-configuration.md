@@ -32,8 +32,8 @@ The configuration file `db_converter.conf` can contain connection strings for al
 * * `cancel_wait_tx_timeout` - cancel a `step`'s transaction if it has been **waiting for another query to release the lock** longer than the specified time (valid values correspond to the `interval` format, for example: `'3 minutes'`, `'60 seconds'`)
 * * `cancel_blocker_tx_timeout` - cancel the active transaction of a `step` **if another query waits** for its completion longer than the specified time (valid values correspond to the `cancel_wait_tx_timeout` parameter)
 * * `detailed_traceback` - log detailed traceback when an exception occurs. By default `True`
-* * `db_name_all_confirmation` - prompt for confirmation of deployment, by default `True`
-* * `schema_location` - specify a schema for placing `dbc_*` tables, by default `public`
+* * `db_name_all_confirmation` - prompt for confirmation of deployment. By default `True`
+* * `schema_location` - specify a schema for placing `dbc_*` tables. By default `public`
 * `[log]` - logging settings
 * * `log_level` - logging level. Possible values: `Debug`, `Info`, `Error`
 * * `log_sql` - if set to `1`, then all SQL queries are logged
