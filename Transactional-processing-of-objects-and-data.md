@@ -2,16 +2,16 @@
 
 The [generator](https://github.com/masterlee998/db_converter#terminology) is a SQL query that returns the set of values that can be used in a `step`.
 
-Placeholders is a variables of `GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X` format, which are replaced by the values returned by `generator`, where `X` is the field index from the generator tuple. A field with zero index cannot be used, because reserved for a service command (like `vacuum`) that is not recorded in the Action Tracker (`dbc_*` tables). In case when a maintenance command is not required, the `maint` field must equal `null` or `zero-length` string. Alias `maint` are required.
+Placeholders - is a variables in `GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X` format, which are replaced by the values returned by `generator`, where `X` is the field index from the generator tuple. A field with zero index cannot be used, because reserved for a service command (like `vacuum`) that is not recorded in the Action Tracker (`dbc_*` tables). In case when a maintenance command is not required, the `maint` field must equal `null` or `zero-length` string. An alias `maint` is required.
 
 There are two types of generators:
 
-* **schema generator** - has **major** priority, and is intended for listing schemas
-* **object generator** - has **minor** priority, and is intended for listing objects located in schemas (tables, indexes, ...)
+* **schema generator** - has **major** priority and is intended for listing schemas
+* **object generator** - has **minor** priority and is intended for listing objects located in schemas (tables, indexes, ...)
 
 An **object generator** is always a nested loop for a **schema generator**. Generators can also be used separately (schema generator only or object generator only).
 
-The logic of generators and placeholders is shown on diagram:
+The logic of generators and placeholders is shown on the diagram:
 
 <p align="center">
 <a href="https://github.com/masterlee998/db_converter/blob/master/doc/generators.png" target="_blank">
@@ -20,7 +20,7 @@ The logic of generators and placeholders is shown on diagram:
 </p>
 
 
-Basic illustration of using generators:
+A basic illustration of using generators:
 
 ```sql
 mkdir packets/test_gen
@@ -65,7 +65,7 @@ python3 db_converter.py --packet-name=test_gen
 	Info: <===== DBC 1.3 finished
 ```
 
-Each `step` can have **one or two** different types of generators. For cases where there is a schema generator and an object generator for a certain step, then all iterations of the object generator are performed per one iteration of the schema generator. Such functionality is provided for processing several objects according to a certain set of schemas. For example, the database have one hundred schemas `nsp_a`, `nsp_b ... nsp_x` with tables `a_tbl_1, a_tbl_2 ... a_tbl_N` and needs to rename tables starting with the `a_` prefix into tables with the `b_` prefix in all schemas, for this it is enough to create one generator:
+Each `step` can have **one or two** different types of generators. For cases where there are a schema generator and an object generator for a certain step, all iterations of the object generator are performed per one iteration of the schema generator. Such functionality is provided for processing several objects according to a certain set of schemas. For example, the database has one hundred schemas `nsp_a`, `nsp_b ... nsp_x` with tables `a_tbl_1, a_tbl_2 ... a_tbl_N` and needs to rename tables starting with the `a_` prefix into tables with the `b_` prefix in all schemas, for this it is enough to create one generator:
 
 ```sql
 mkdir packets/rename_tbls
@@ -87,9 +87,9 @@ cat > packets/rename_tbls/01_step.sql << EOL
 EOL
 ```
 
-In this case, there is no fundamental difference in how to name the generator **schema generator** or **object generator**. The naming was introduced for more convenient perception of a file names and placeholder names.
+In this case, there is no fundamental difference in how to name the generator **schema generator** or **object generator**. The naming was introduced for a more convenient perception of file names and placeholder names.
 
-In the considered above example, one generator was enough to solve the task. Two generators could be required if the list of tables was strictly defined and not selected by mask. Then the solution would look like this:
+In the considered above example, one generator was enough to solve the task. Two generators could be required if the list of tables was strictly defined and not selected by the mask. Then the solution would look like this:
 
 ```sql
 mkdir packets/rename_tbls
@@ -118,14 +118,14 @@ cat > packets/rename_tbls/01_step.sql << EOL
 EOL
 ```
 
-In some cases, the generator can use objects created during `packet` execution, for this there is a `run_once.sql` file that is executed as the first step. It is in this file that the creation of objects that be used in generators. Such an implementation was made because before executing of the first `step`, the generators are started **first** and results of generators are stored in memory and then, in the process of performing the steps, they are substituted in the places of the corresponding placeholders. This approach validates the contents of generators before the changes are applied to the database.
+In some cases, the generator can use objects created during `packet` execution, for this, there is a `run_once.sql` file that is executed as the first step. It is in this file that the creation of objects that be used in generators. Such an implementation was made because before executing of the first `step`, the generators are started **first**, and the results of generators are stored in memory, and then, in the process of performing the steps, they are substituted in the places of the corresponding placeholders. This approach validates the contents of generators before the changes are applied to the database.
 
 ## Placeholders
 
 `db_converter` implements two types of placeholders:
 
 * placeholders from generators (`GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X`), considered above
-* placeholders from command line (`DBC_PL_X`)
+* placeholders from the command line (`DBC_PL_X`)
 
 Placeholders can also be initialized from the command line. For this, a special placeholder prefix is provided `DBC_PL` and `--placeholders` key.
 
@@ -135,7 +135,7 @@ Placeholders can also be initialized from the command line. For this, a special 
 
 Note: `json` object keys and values must be enclosed in **single quotes**.
 
-`DBC_PL` - is a required prefix by which the search and replacement of a placeholder with a value occurs.
+`DBC_PL` - is a required prefix by which the search and replacement of a placeholder with a value occur.
 
 
 <p align="center">
