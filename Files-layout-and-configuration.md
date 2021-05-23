@@ -39,9 +39,12 @@ The configuration file `db_converter.conf` can contain connection strings for al
 * * `log_sql` - if set to `1`, then all SQL queries are logged
 * * `file_maxbytes` - is a maximum size of the log file in megabytes, upon reaching which the current one is renamed and a new one is created, in which messages continue to be written
 * * `file_backupcount` - is a maximum number of `.log` files, upon reaching which the rotation is performed
-* `[matterhook]` - settings for interaction with the `mattermost` messenger
+* `[mattermost_hooks]` - settings for interaction with the `mattermost` messenger
 * * `url` - hostname or IP with a port of the messenger server, for example, `https://mattermost.company.org:1443`
 * * `chat_keys` - list of chats and keys separated by a comma, for example `dbc-alert/xaqxcj3axjb,dbc-dba/8ajz1z6y8`
+* `[slack_hooks]` - settings for interaction with the `mattermost` messenger
+* * `url` - hostname or IP with a port of the messenger server, for example, `https://hooks.slack.com/services`
+* * `chat_keys` - list of chats and keys separated by a comma, for example `dbc-alert=TKS/B022YC/lHCTK,dbc-dba=TKS/B022YC/s33Ju2`
 * `[postgresql]` - session variables. This section is optional. May contain the following parameters:
 
 | Parameter            | Default value |
