@@ -17,7 +17,8 @@ The general structure of `meta_data.json`:
         "username": text,
         "verbosity": [ "resultset" | "stm_result" | "raise" | "all" ],
         "channel": text,
-        "message": text
+        "message": text,
+        "show_parameters": bool
     },
     "postgresql": {
         "statement_timeout": "180s"
