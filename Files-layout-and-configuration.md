@@ -42,7 +42,7 @@ The configuration file `db_converter.conf` can contain connection strings for al
 * `[mattermost_hooks]` - settings for interaction with the `mattermost` messenger
 * * `url` - hostname or IP with a port of the messenger server, for example, `https://mattermost.company.org:1443`
 * * `chat_keys` - list of chats and keys separated by a comma, for example `dbc-alert/xaqxcj3axjb,dbc-dba/8ajz1z6y8`
-* `[slack_hooks]` - settings for interaction with the `mattermost` messenger
+* `[slack_hooks]` - settings for interaction with the `slack` messenger
 * * `url` - hostname or IP with a port of the messenger server, for example, `https://hooks.slack.com/services`
 * * `chat_keys` - list of chats and keys separated by a comma, for example `dbc-alert=TKS/B022YC/lHCTK,dbc-dba=TKS/B022YC/s33Ju2`
 * `[postgresql]` - session variables. This section is optional. May contain the following parameters:
