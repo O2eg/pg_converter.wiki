@@ -304,7 +304,7 @@ cat > packets/alert_max_connections/meta_data.json << EOL
 	"type": "read_only",
 	"client_min_messages": "INFO",
 	"hook": {
-		"type": "matterhook",
+		"type": "mattermost",
 		"username": "db_converter",
 		"verbosity": ["resultset"],
 		"channel": "dbc-alert",
@@ -375,7 +375,7 @@ cat > packets/alert_locks/meta_data.json << EOL
 	"type": "read_only",
 	"client_min_messages": "INFO",
 	"hook": {
-		"type": "matterhook",
+		"type": "mattermost",
 		"username": "db_converter",
 		"verbosity": ["resultset"],
 		"channel": "dbc-alert",
