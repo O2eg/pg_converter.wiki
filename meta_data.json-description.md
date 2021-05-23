@@ -13,7 +13,7 @@ The general structure of `meta_data.json`:
         "password": < "random" | "123456" >
     },
     "hook": {
-        "type": < "matterhook" | "slack" >,
+        "type": < "mattermost" | "slack" >,
         "username": text,
         "verbosity": [ "resultset" | "stm_result" | "raise" | "all" ],
         "channel": text,
@@ -54,10 +54,10 @@ Possible values of `type` field:
 
 ## Hooks
 
-The `hook` object contains a description of the interaction with the messenger. Previously, the `matterhook` section of the `db_converter.conf` file must be configured, for example:
+The `hook` object contains a description of the interaction with the messenger. Previously, the `mattermost` section of the `db_converter.conf` file must be configured, for example:
 
 ```
-[matterhook]
+[mattermost]
 url = https://mm.site.org
 chat_keys = dbc-dba/973cq47o6tbhtnqwbibdduqkbi
 ```
@@ -96,7 +96,7 @@ The behavior of output to the messenger is determined by the `hook.verbosity` pa
 {
     "type": "read_only",
     "hook": {
-        "type": "matterhook",
+        "type": "mattermost",
         "username": "db_converter",
         "channel": "dbc-dba",
         "verbosity": ["resultset"],
