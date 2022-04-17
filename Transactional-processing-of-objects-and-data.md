@@ -1,6 +1,6 @@
 ## Generators
 
-The [generator](https://github.com/masterlee998/db_converter#terminology) is a SQL query that returns the set of values that can be used in a `step`.
+The [generator](https://github.com/O2eg/db_converter#terminology) is a SQL query that returns the set of values that can be used in a `step`.
 
 Placeholders - is a variables in `GEN_NSP_FLD_X`, `GEN_OBJ_FLD_X` format, which are replaced by the values returned by `generator`, where `X` is the field index from the generator tuple. A field with zero index cannot be used, because reserved for a service command (like `vacuum`) that is not recorded in the Action Tracker (`dbc_*` tables). In case when a maintenance command is not required, the `maint` field must equal `null` or `zero-length` string. An alias `maint` is required.
 
@@ -14,8 +14,8 @@ An **object generator** is always a nested loop for a **schema generator**. Gene
 The logic of generators and placeholders is shown on the diagram:
 
 <p align="center">
-<a href="https://github.com/masterlee998/db_converter/blob/master/doc/generators.png" target="_blank">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/generators.png">
+<a href="https://github.com/O2eg/db_converter/blob/master/doc/generators.png" target="_blank">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/generators.png">
 </a>
 </p>
 
@@ -139,7 +139,7 @@ Note: `json` object keys and values must be enclosed in **single quotes**.
 
 
 <p align="center">
-<a href="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png" target="_blank">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/cmd_placeholders.png">
+<a href="https://github.com/O2eg/db_converter/blob/master/doc/cmd_placeholders.png" target="_blank">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/cmd_placeholders.png">
 </a>
 </p>

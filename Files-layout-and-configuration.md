@@ -13,7 +13,7 @@ Directories descriptions:
 
 &nbsp;
 <p align="center">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/files_layout.png">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/files_layout.png">
 </p>
 &nbsp;
 
@@ -71,4 +71,4 @@ For a more convenient perception of the purpose of the packets (its name in the 
 | <b>YEARMONTH[DAY optional]_</b>TASK_NUMBER_short_descr     | Typical migration             |
 
 
-All packets with `dba_`, `alert_`, and `test_` prefixes are automatically used in unit tests. About how to write a unit test for a packet, see [Unit test examples](https://github.com/masterlee998/db_converter/wiki/Use-cases#unit-test-examples) section.
+All packets with `dba_`, `alert_`, and `test_` prefixes are automatically used in unit tests. About how to write a unit test for a packet, see [Unit test examples](https://github.com/O2eg/db_converter/wiki/Use-cases#unit-test-examples) section.

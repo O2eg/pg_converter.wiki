@@ -1,8 +1,8 @@
-About usage modes read [here](https://github.com/masterlee998/db_converter#usage-modes).
+About usage modes read [here](https://github.com/O2eg/db_converter#usage-modes).
 
 
 <p align="center">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/args.png">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/args.png">
 </p>
 
 

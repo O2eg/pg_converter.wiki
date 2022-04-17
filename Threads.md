@@ -7,7 +7,7 @@ The `--seq` option disables parallel execution in cases when `--db-name` contain
 
 &nbsp;
 <p align="center">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/dbc_threads.png">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/dbc_threads.png">
 </p>
 &nbsp;
 
@@ -33,7 +33,7 @@ The interrupted query is repeated via `conn_exception_sleep_interval` seconds if
 
 &nbsp;
 <p align="center">
-  <img src="https://github.com/masterlee998/db_converter/blob/master/doc/dbc_thread_lock_observer.png">
+  <img src="https://github.com/O2eg/db_converter/blob/master/doc/dbc_thread_lock_observer.png">
 </p>
 &nbsp;
 

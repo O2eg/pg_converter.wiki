@@ -1,4 +1,4 @@
-Various tasks can be solved using the `db_converter`. This page covers the most simple and useful examples. More examples see in [packets](https://github.com/masterlee998/db_converter/tree/master/packets) directory.
+Various tasks can be solved using the `db_converter`. This page covers the most simple and useful examples. More examples see in [packets](https://github.com/O2eg/db_converter/tree/master/packets) directory.
 
 
 ## DBA tasks examples
@@ -272,7 +272,7 @@ python3 db_converter.py --packet-name=update_table --db-name=some_db_*
 
 ## Alerts examples
 
-[Hooks](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. The launch of an alert package can be scheduled in `cron`.
+[Hooks](https://github.com/O2eg/db_converter/wiki/meta_data.json-description#hooks) can be used to deliver alerts. The launch of an alert package can be scheduled in `cron`.
 
 ### How to determine the low number of possible new connections
 
@@ -327,7 +327,7 @@ python3 db_converter.py --packet-name=alert_max_connections --db-name=some_db
 	| Low number of free connections: 10 (10%) [max_connections = 100] |
 ```
 
-With a [properly](https://github.com/masterlee998/db_converter/wiki/meta_data.json-description) configured integration with mattermost, the message will be delivered to the corresponding chat.
+With a [properly](https://github.com/O2eg/db_converter/wiki/meta_data.json-description) configured integration with mattermost, the message will be delivered to the corresponding chat.
 
 
 ### How to detect locks
@@ -403,7 +403,7 @@ There are two types of testing:
 - unit tests for source code
 - unit tests for packets (packages)
 
-Unit tests for packets are implemented in `DBCPacketUnitTest` class of [tests/test_packets.py](https://github.com/masterlee998/db_converter/blob/master/tests/test_packets.py) file.
+Unit tests for packets are implemented in `DBCPacketUnitTest` class of [tests/test_packets.py](https://github.com/O2eg/db_converter/blob/master/tests/test_packets.py) file.
 
 Let's consider some package for which needs to write a test:
 
